@@ -10,4 +10,4 @@ Lancer le site.bat
 documents/tableau-de-synthese.pdf
 .gitignore
 # outil de vérification des liens (lancé avant chaque envoi)
-outils
+/outils
