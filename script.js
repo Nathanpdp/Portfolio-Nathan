@@ -206,11 +206,40 @@ function ongletsPage() {
       var ouvert = header.classList.toggle('menu-open');
       menuBtn.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
       menuBtn.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
+      // le bouton est placé après les liens : le focus va au premier lien pour que Tab parcoure le menu
+      var premier = ouvert && nav.querySelector('a');
+      if (premier) premier.focus();
     });
     document.addEventListener('click', function (e) {
       if (!header.contains(e.target) || e.target.closest('nav a')) fermerMenu();
     });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermerMenu(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !header.classList.contains('menu-open')) return;
+      var dansMenu = nav.contains(document.activeElement);
+      fermerMenu();
+      if (dansMenu) menuBtn.focus();
+    });
+  }
+
+  /* ---- Tableaux et consoles qui débordent (téléphone) : atteignables au clavier pour les faire défiler ---- */
+  var defilants = document.querySelectorAll('.table-scroll, pre.console');
+  if (defilants.length) {
+    var majDefilants = function () {
+      [].forEach.call(defilants, function (z) {
+        if (z.scrollWidth > z.clientWidth + 1) {
+          z.tabIndex = 0;
+          z.setAttribute('role', 'region');
+          if (!z.hasAttribute('aria-label')) {
+            var t = z.classList.contains('console') ? z.parentElement.querySelector('.console-titre') : z.closest('section') && z.closest('section').querySelector('h2');
+            z.setAttribute('aria-label', (t ? t.textContent.trim() + ' : ' : '') + 'contenu défilant');
+          }
+        } else {
+          z.removeAttribute('tabindex'); z.removeAttribute('role'); z.removeAttribute('aria-label');
+        }
+      });
+    };
+    majDefilants();
+    window.addEventListener('resize', majDefilants);
   }
 
   /* ---- Sommaire de la page, dans la marge gauche (affiché seulement sur grand écran, voir style.css) ----
