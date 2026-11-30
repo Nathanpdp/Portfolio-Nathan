@@ -1,8 +1,23 @@
 # Vérifie liens, fichiers et ancres du site. Usage : python outils/verifier-liens.py (depuis la racine du site)
 # Lancé automatiquement avant chaque « git push » (hook .git/hooks/pre-push) : un lien cassé bloque l'envoi.
-import re, glob, os, sys, html as H, unicodedata, urllib.parse as u
+import re, glob, os, sys, fnmatch, html as H, unicodedata, urllib.parse as u
 pages = {f: open(f, encoding='utf-8').read() for f in glob.glob('*.html')}
 js = open('script.js', encoding='utf-8').read()
+css = open('style.css', encoding='utf-8').read()
+# .vercelignore : un fichier utilisé par le site mais exclu de la publication serait absent en ligne
+motifs = [l.strip() for l in open('.vercelignore', encoding='utf-8') if l.strip() and not l.startswith('#')]
+def exclu(chemin):
+    segs = chemin.split('/')
+    for m in motifs:
+        n = m.strip('/')
+        if m.startswith('/') or '/' in n:  # motif ancré à la racine
+            if fnmatch.fnmatch(chemin, n) or chemin.startswith(n + '/'): return m
+        elif any(fnmatch.fnmatch(seg, n) for seg in segs): return m  # sans « / » : n'importe quel niveau
+    return None
+def verifier(origine, chemin):
+    c = u.unquote(chemin)
+    if not os.path.exists(c): bad.add((origine, chemin))
+    elif exclu(c): bad.add((origine, chemin + ' (exclu de Vercel par « ' + exclu(c) + ' »)'))
 def slug(t):
     t = re.sub(r'[\u0300-\u036f]', '', unicodedata.normalize('NFD', t)).lower()
     return 'projet-' + re.sub(r'^-+|-+$', '', re.sub(r'[^a-z0-9]+', '-', t))
@@ -27,8 +42,12 @@ for f, s in {**pages, 'script.js': js}.items():
         elif a and a[1:] not in I[p]: bad.add((f, p + a))
     for m in re.findall(r'(?:src|href|data-zoom)="([^"#?]+)', s):
         if "'" in m: continue  # chaîne construite dans script.js (ex. a[href="' + href + '"]), pas un lien
-        if not m.startswith(('http', 'mailto', 'tel', 'data:')) and not os.path.exists(u.unquote(m)):
-            if f'<!--' not in s.split(m)[0].rsplit('\n', 1)[-1]: bad.add((f, m))
+        if m.startswith(('http', 'mailto', 'tel', 'data:')): continue
+        if f'<!--' in s.split(m)[0].rsplit('\n', 1)[-1]: continue  # lien dans un commentaire
+        verifier(f, m)
+# fichiers appelés par le CSS (polices, images)
+for m in re.findall(r'url\(\s*["\']?([^"\')]+)', css):
+    if not m.startswith(('data:', 'http', '#')): verifier('style.css', m)
 for b in sorted(bad): print('CASSÉ', *b)
 print('Aucun problème.' if not bad else f'{len(bad)} problème(s).')
 sys.exit(1 if bad else 0)
