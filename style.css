@@ -284,7 +284,7 @@ main section>h2::after,main .about>div>h2::after{content:"";flex:1;height:3px;bo
 .btn-menu{position:relative;display:inline-flex}
 .btn-menu .chevron{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.16,1,.3,1)}
 .btn-menu-list{
-  position:absolute;left:0;top:100%;z-index:15;min-width:100%;width:max-content;
+  position:absolute;left:0;top:100%;z-index:15;min-width:100%;width:max-content;max-width:calc(100vw - 32px);
   display:grid;gap:.2rem;margin-top:.6rem;padding:.35rem;
   background:var(--card);border:2px solid var(--ink);border-radius:10px;
   box-shadow:var(--shadow-hover);
@@ -1527,7 +1527,7 @@ main section>h2::before,main .about>div>h2::before{border-radius:.16em}
 .panneau-etiquette b{flex:none;padding:.1rem .35rem;border-radius:3px;background:var(--etiquette-ink);color:var(--etiquette);font-size:.75rem;font-weight:800}
 .panneau-etiquette span{position:relative;min-width:0;padding-left:1rem;font-weight:800;font-size:.84rem;line-height:1.15}
 .panneau-etiquette span::before{content:"";position:absolute;left:0;top:.2em;width:.68rem;height:.68rem;border-radius:2px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
-.ports{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:0;padding:.5rem .55rem .2rem;list-style:none}
+.ports{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0;padding:.5rem .55rem .2rem;list-style:none}
 .port,.port>a{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0;text-decoration:none;color:inherit}
 .port>a{height:100%}
 /* bande d'étiquette au-dessus du port, de même hauteur sur toute la rangée */
@@ -1553,7 +1553,7 @@ main section>h2::before,main .about>div>h2::before{border-radius:.16em}
 .port>a .led{background:#4fbf5a}
 .prise-fiche{position:absolute;left:50%;top:6px;bottom:-8px;width:2.7rem;max-width:72%;transform:translateX(-50%);border-radius:3px 3px 2px 2px;background:var(--c);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.25);transition:transform .25s cubic-bezier(.16,1,.3,1)}
 .prise-fiche::before{content:"";position:absolute;left:30%;right:30%;top:3px;height:4px;border-radius:1px;background:rgba(0,0,0,.25)}
-.prise-fiche::after{content:"";position:absolute;left:50%;top:100%;width:8px;height:12px;margin-left:-4px;border-radius:0 0 3px 3px;background:var(--c)}
+.prise-fiche::after{content:"";position:absolute;left:50%;top:100%;width:8px;height:22px;margin-left:-4px;border-radius:0 0 3px 3px;background:var(--c)}
 /* survol : la fiche se soulève, la LED signale l'activité */
 .port>a:hover .led,.port>a:focus-visible .led{background:var(--led);box-shadow:0 0 0 2px rgba(123,226,123,.3)}
 .port>a:hover .prise-fiche,.port>a:focus-visible .prise-fiche{transform:translate(-50%,-3px)}
@@ -1602,7 +1602,14 @@ main section>h2::before,main .about>div>h2::before{border-radius:.16em}
 .plan-site a:hover,.plan-site a:focus-visible{color:var(--accent-text);text-decoration:underline}
 .plan-site a[aria-current="page"]{color:var(--accent-text)}
 .plan-bas{margin:0}
-@media (max-width:900px){.plan-site{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){
+  .plan-site{grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* sur 3 colonnes, seul le menu de la colonne de droite s'ouvre vers la gauche (sinon il sort de l'écran) */
+  footer.site .plan-site>div:nth-last-child(-n+2) .plan-menu{left:-.6rem;right:auto}
+  footer.site .plan-site>div:nth-last-child(-n+2) .plan-menu::after{left:1.1rem;right:auto}
+  footer.site .plan-site>div:nth-child(3n) .plan-menu{left:auto;right:-.6rem}
+  footer.site .plan-site>div:nth-child(3n) .plan-menu::after{left:auto;right:1.1rem}
+}
 @media (max-width:560px){.plan-site{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Annule les styles des liens du menu principal (nav a) dans le plan du site */
 footer.site .plan-site a{display:inline;padding:0;border-radius:0;background:none;white-space:normal;font-size:inherit;font-weight:inherit}
