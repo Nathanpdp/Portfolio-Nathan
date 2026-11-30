@@ -1466,27 +1466,62 @@ main section>h2::before,main .about>div>h2::before{border-radius:.16em}
 .baie .baie-titre{margin:0 0 .8rem;font-weight:800;font-size:.95rem;color:var(--ink);text-align:left}
 .baie-titre span{font-weight:500;color:var(--muted);margin-left:.35em}
 .baie li,.baie small{text-align:left;hyphens:manual;-webkit-hyphens:manual}
-/* châssis : deux montants percés, une plaque de modèle, des panneaux noirs */
+/* armoire : cadre, chapeau avec plaque de modèle, deux montants en acier percés de trous carrés */
 .baie-chassis{
-  --trou:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='18'%3E%3Crect x='4' y='5' width='6' height='7' rx='1' fill='%23000' fill-opacity='.55'/%3E%3C/svg%3E");
-  position:relative;display:grid;gap:6px;padding:30px 26px 10px;border-radius:8px;
-  background:var(--chassis) var(--trou) left 6px top 4px/14px 18px repeat-y;
-  box-shadow:0 18px 40px -24px rgba(0,0,0,.55);
+  --rail:26px;--cadre:9px;
+  --trou:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='15'%3E%3Crect x='9.5' y='4.5' width='7' height='7' rx='.8' fill='%23090a0c'/%3E%3Crect x='9.5' y='4.5' width='7' height='1.2' fill='%23000' fill-opacity='.6'/%3E%3C/svg%3E");
+  --acier:linear-gradient(90deg,#2a2e33,#3b4046 45%,#2a2e33);
+  position:relative;display:grid;gap:5px;padding:30px var(--cadre) var(--cadre);border-radius:9px;
+  background:
+    linear-gradient(#2b2f34,#1f2226) 0 0/100% 25px no-repeat,
+    var(--trou) left var(--cadre) top 30px/var(--rail) 15px repeat-y,
+    var(--trou) right var(--cadre) top 30px/var(--rail) 15px repeat-y,
+    var(--acier) left var(--cadre) top 0/var(--rail) 100% no-repeat,
+    var(--acier) right var(--cadre) top 0/var(--rail) 100% no-repeat,
+    linear-gradient(90deg,#15171a,#24272b 3px,var(--chassis) var(--cadre),var(--chassis) calc(100% - var(--cadre)),#24272b calc(100% - 3px),#15171a);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 22px 44px -26px rgba(0,0,0,.65),0 2px 6px -2px rgba(0,0,0,.35);
 }
-.baie-chassis::after{content:"";position:absolute;right:6px;top:4px;bottom:4px;width:14px;background:var(--trou) center top/14px 18px repeat-y;pointer-events:none}
-.baie-chassis::before{content:"Baie N. Pondepeyre · 5U";position:absolute;left:26px;top:7px;padding:.05rem .45rem;border-radius:2px;background:#33383e;color:#c9ccd0;font-size:.75rem;font-weight:700}
-/* panneau : façade, étiquette, rangée de ports, passe-câbles en bas */
+.baie-chassis::before{content:"Baie N. Pondepeyre · 5U";position:absolute;left:44px;top:5px;padding:.05rem .45rem;border-radius:2px;background:#33383e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);color:#c9ccd0;font-size:.72rem;font-weight:700;line-height:1.35}
+/* panneau : façade brossée, oreilles vissées sur les montants, étiquette, rangée de ports, passe-câbles à brosse en bas */
 .panneau{
   --c:var(--l-stages);
-  position:relative;display:grid;grid-template-columns:9.4rem minmax(0,1fr);align-items:stretch;
-  background:var(--facade);border-radius:4px;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(0,0,0,.5);
-  padding-bottom:12px;
+  position:relative;display:grid;grid-template-columns:var(--rail) 8.6rem minmax(0,1fr) var(--rail);grid-template-rows:auto;align-items:stretch;
+  border-radius:3px;padding-bottom:13px;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px),
+    linear-gradient(var(--facade),#212428);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(0,0,0,.55),0 2px 3px -1px rgba(0,0,0,.6);
 }
-.panneau::after{content:"";position:absolute;left:9.4rem;right:.55rem;bottom:5px;height:9px;border-radius:2px;background:#15171a;box-shadow:inset 0 1px 0 rgba(0,0,0,.6)}
+.panneau::after{
+  content:"";position:absolute;left:calc(var(--rail) + 8.6rem);right:calc(var(--rail) + .55rem);bottom:3px;height:11px;border-radius:2px;
+  background:
+    linear-gradient(transparent 45%,#050607 45% 55%,transparent 55%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px),
+    #121417;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.04);
+}
+/* oreilles : posées sur les montants, une vis en haut et une en bas, numéro d'unité au milieu */
+.oreille{
+  grid-row:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:5px 0;
+  margin-bottom:-13px;
+  background:linear-gradient(90deg,#2c3035,#3a3f45 50%,#2c3035);
+  border-radius:3px 0 0 3px;box-shadow:inset -1px 0 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.oreille.droite{grid-column:-2;border-radius:0 3px 3px 0;box-shadow:inset 1px 0 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.oreille b{font-size:.6rem;font-weight:700;line-height:1;color:rgba(255,255,255,.42)}
+.oreille i{
+  display:block;width:11px;height:11px;border-radius:50%;
+  background:
+    linear-gradient(45deg,transparent 44%,rgba(0,0,0,.6) 44% 56%,transparent 56%),
+    linear-gradient(-45deg,transparent 44%,rgba(0,0,0,.6) 44% 56%,transparent 56%),
+    radial-gradient(circle at 35% 30%,#b9bec4,#6e747b 60%,#43484e);
+  box-shadow:0 1px 1px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.25);
+}
 .panneau-e5{--c:var(--l-e5)}
 .panneau-e6{--c:var(--l-e6)}
 .panneau-veille{--c:var(--l-veille)}
 .panneau-uplink{--c:var(--etiquette);padding-bottom:0}
+.panneau-uplink .oreille{margin-bottom:0}
 .panneau-uplink::after{display:none}
 .panneau-etiquette{align-self:center;display:flex;align-items:center;gap:.5rem;min-width:0;margin:.55rem .3rem .55rem .55rem;padding:.35rem .55rem;border-radius:3px;background:var(--etiquette);color:var(--etiquette-ink)}
 .panneau-etiquette b{flex:none;padding:.1rem .35rem;border-radius:3px;background:var(--etiquette-ink);color:var(--etiquette);font-size:.75rem;font-weight:800}
@@ -1503,15 +1538,22 @@ main section>h2::before,main .about>div>h2::before{border-radius:.16em}
 .port.libre .port-etiquette{background:transparent;border:1px dashed rgba(255,255,255,.14)}
 .port.libre .port-num{color:rgba(255,255,255,.5)}
 .port.travaux .port-etiquette{border:2px dashed #8a8f95}
-/* prise RJ45 : ouverture noire, languette, LED de lien */
-.prise{position:relative;display:block;align-self:center;width:min(100%,4.4rem);height:1.9rem;margin-bottom:12px;border-radius:3px;background:var(--prise);box-shadow:inset 0 2px 0 rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06)}
-.prise::before{content:"";position:absolute;left:50%;bottom:4px;width:34%;height:5px;margin-left:-17%;border-radius:1px;background:#2b2f34}
+/* prise RJ45 (keystone) : ouverture noire, 8 contacts dorés au fond, encoche du clip, LED de lien */
+.prise{
+  position:relative;display:block;align-self:center;width:min(100%,3.7rem);height:1.8rem;margin-bottom:12px;border-radius:3px;
+  background:linear-gradient(rgba(255,255,255,.07),transparent 30%),var(--prise);
+  box-shadow:0 0 0 2px #1b1d20,0 0 0 3px rgba(255,255,255,.05),inset 0 3px 3px rgba(0,0,0,.7);
+}
+.prise::before{content:"";position:absolute;left:24%;right:24%;top:5px;height:6px;background:repeating-linear-gradient(90deg,#c9a24a 0 1.4px,transparent 1.4px calc(100% / 8));opacity:.75}
+.prise::after{content:"";position:absolute;left:36%;right:36%;bottom:3px;height:5px;border-radius:1px;background:#24282c}
+/* port branché : la fiche cache les contacts et l'encoche */
+.port>a .prise::before,.port>a .prise::after{display:none}
 .led{position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#33383d;transition:background .2s ease,box-shadow .2s ease}
 /* port câblé : LED de lien allumée au repos, fiche de la couleur du domaine, cordon jusqu'au passe-câbles */
 .port>a .led{background:#4fbf5a}
 .prise-fiche{position:absolute;left:50%;top:6px;bottom:-8px;width:2.7rem;max-width:72%;transform:translateX(-50%);border-radius:3px 3px 2px 2px;background:var(--c);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.25);transition:transform .25s cubic-bezier(.16,1,.3,1)}
 .prise-fiche::before{content:"";position:absolute;left:30%;right:30%;top:3px;height:4px;border-radius:1px;background:rgba(0,0,0,.25)}
-.prise-fiche::after{content:"";position:absolute;left:50%;top:100%;width:8px;height:22px;margin-left:-4px;border-radius:0 0 3px 3px;background:var(--c)}
+.prise-fiche::after{content:"";position:absolute;left:50%;top:100%;width:8px;height:12px;margin-left:-4px;border-radius:0 0 3px 3px;background:var(--c)}
 /* survol : la fiche se soulève, la LED signale l'activité */
 .port>a:hover .led,.port>a:focus-visible .led{background:var(--led);box-shadow:0 0 0 2px rgba(123,226,123,.3)}
 .port>a:hover .prise-fiche,.port>a:focus-visible .prise-fiche{transform:translate(-50%,-3px)}
@@ -1522,7 +1564,7 @@ main section>h2::before,main .about>div>h2::before{border-radius:.16em}
 .uplinks{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.5rem .55rem}
 .uplinks a{display:inline-flex;align-items:center;gap:.6rem;min-height:2.6rem;padding:.3rem 1rem .3rem .35rem;border-radius:4px;background:var(--etiquette);color:var(--etiquette-ink);font-weight:800;font-size:.9rem;text-decoration:none;transition:transform .2s cubic-bezier(.16,1,.3,1)}
 .prise-sfp{width:2.4rem;height:1.6rem;margin:0}
-.prise-sfp::before{display:none}
+.prise-sfp::before,.prise-sfp::after{display:none}
 .uplinks .led{background:#4fbf5a}
 .uplinks a:hover{transform:translateY(-2px)}
 .uplinks a:hover .led,.uplinks a:focus-visible .led{background:var(--led)}
@@ -1534,16 +1576,18 @@ main section>h2::before,main .about>div>h2::before{border-radius:.16em}
 @keyframes branche-fiche{from{transform:translate(-50%,-14px);opacity:0}to{transform:translateX(-50%);opacity:1}}
 /* tablette et téléphone : 4 puis 2 ports par rangée, ports libres masqués */
 @media (max-width:900px){
-  .panneau{grid-template-columns:minmax(0,1fr)}
-  .panneau::after{left:.55rem}
-  .panneau-etiquette{justify-self:start;margin:.55rem .55rem 0}
+  .panneau{grid-template-columns:var(--rail) minmax(0,1fr) var(--rail);grid-template-rows:auto auto}
+  .panneau::after{left:calc(var(--rail) + .55rem)}
+  .panneau-etiquette{grid-column:2;grid-row:1;justify-self:start;margin:.55rem .55rem 0}
+  .ports,.uplinks{grid-column:2;grid-row:2}
   .ports{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
   .port.libre{display:none}
 }
 @media (max-width:480px){
-  .baie-chassis{padding:30px 20px 8px;background-position:left 3px top 4px}
-  .baie-chassis::before{left:20px}
-  .baie-chassis::after{right:3px}
+  .baie-chassis{--rail:16px;--cadre:6px}
+  .baie-chassis::before{left:24px}
+  .oreille i{width:9px;height:9px}
+  .oreille b{font-size:.55rem}
   .ports{grid-template-columns:repeat(2,minmax(0,1fr))}
   .port-nom{font-size:.88rem;overflow-wrap:anywhere}
   .port-etiquette small{font-size:.78rem}
@@ -1654,8 +1698,8 @@ body{
   background-image:
     radial-gradient(circle at 15% 0,var(--glow1) 0,transparent 42rem),
     radial-gradient(circle at 88% 6rem,var(--glow2) 0,transparent 36rem),
-    radial-gradient(var(--bg-grid) 1px,transparent 1px);
-  background-size:100% 100%,100% 100%,24px 24px;
+    radial-gradient(var(--bg-grid) 1px,transparent 1.2px);
+  background-size:100% 100%,100% 100%,22px 22px;
   background-repeat:no-repeat,no-repeat,repeat;
 }
 
