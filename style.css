@@ -1574,8 +1574,13 @@ main section>h2::before,main .about>div>h2::before{border-radius:.16em}
 .baie .panneau:nth-child(3) .prise-fiche{animation-delay:.16s}
 .baie .panneau:nth-child(4) .prise-fiche{animation-delay:.24s}
 @keyframes branche-fiche{from{transform:translate(-50%,-14px);opacity:0}to{transform:translateX(-50%);opacity:1}}
-/* tablette et téléphone : 4 puis 2 ports par rangée, ports libres masqués */
-@media (max-width:900px){
+/* petit ordinateur (921 à 1000 px) : 7 ports sur une rangée, noms un peu plus petits pour que « technologique » tienne */
+@media (min-width:921px) and (max-width:1000px){
+  .port-etiquette{padding:.25rem .26rem}
+  .port-nom{font-size:.75rem}
+}
+/* tablette et téléphone (jusqu'à 920 px) : 4 puis 2 ports par rangée, ports libres masqués */
+@media (max-width:920px){
   .panneau{grid-template-columns:var(--rail) minmax(0,1fr) var(--rail);grid-template-rows:auto auto}
   .panneau::after{left:calc(var(--rail) + .55rem)}
   .panneau-etiquette{grid-column:2;grid-row:1;justify-self:start;margin:.55rem .55rem 0}
