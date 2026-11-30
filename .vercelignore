@@ -9,3 +9,5 @@ Lancer le site.bat
 # étape intermédiaire (xlsx -> PDF -> PNG), liée nulle part sur le site
 documents/tableau-de-synthese.pdf
 .gitignore
+# outil de vérification des liens (lancé avant chaque envoi)
+outils

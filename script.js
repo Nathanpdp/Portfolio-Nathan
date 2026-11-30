@@ -3,7 +3,7 @@
 /* Ancre automatique de chaque fiche projet, d'après son titre :
    « Titre de mon projet » -> id="projet-titre-de-mon-projet" (-2, -3… en cas de doublon).
    Aucun id à écrire à la main. Sert pour la page affichée et pour les pages chargées
-   par la fenêtre de détail (même règle que .claude/verifier-liens.py). */
+   par la fenêtre de détail (même règle que outils/verifier-liens.py). */
 function idsProjets(doc) {
   var vus = {};
   [].forEach.call(doc.querySelectorAll('main article.projet'), function (carte) {
@@ -16,7 +16,54 @@ function idsProjets(doc) {
   });
 }
 
+/* Onglets des pages projet et stage : une seule liste pour tout le site.
+   Chaque famille est une liste de groupes [titre complet, titre court, [[page, libellé], …]] ;
+   un groupe sans titre donne une barre simple. La barre de la famille de la page affichée
+   est ajoutée dans la sous-barre de l'en-tête. Pour une nouvelle page, il suffit de l'ajouter ici. */
+var ONGLETS = [
+  [['Épreuve E5', 'E5', [['projet-portfolio.html', 'Portfolio'], ['projet-audit.html', 'Étude critique'], ['projet-nathphone.html', 'NathPhone'], ['projet-acl.html', 'ACL IPv4'], ['projet-stadium.html', 'Réseau VLAN']]],
+   ['Épreuve E6', 'E6', [['projet-lumivia.html', 'Lumivia'], ['projet-infrastructure.html', 'StadiumCompany']]]],
+  [[null, null, [['stage1.html', 'Stage 1re année'], ['stage2.html', 'Stage 2e année']]]],
+  [[null, null, [['stage-terminale.html', 'Terminale'], ['stage-premiere-2.html', 'Première-2'], ['stage-premiere-1.html', 'Première-1'], ['stage-seconde-2.html', 'Seconde-2'], ['stage-seconde-1.html', 'Seconde-1']]]]
+];
+function ongletsPage() {
+  var wrap = document.querySelector('header.site .subbar .wrap');
+  if (!wrap) return;
+  var ici = location.pathname.split('/').pop() || 'index.html';
+  ONGLETS.some(function (famille) {
+    var dedans = famille.some(function (g) { return g[2].some(function (o) { return o[0] === ici; }); });
+    if (!dedans) return false;
+    var groupes = !!famille[0][0];
+    var barre = document.createElement('div');
+    barre.className = groupes ? 'onglets onglets-groupes' : 'onglets';
+    famille.forEach(function (g) {
+      var parent = barre;
+      if (groupes) {
+        parent = document.createElement('span');
+        parent.className = 'onglets-groupe';
+        parent.setAttribute('data-titre', g[0]);
+        var t = document.createElement('span');
+        t.className = 'onglets-titre';
+        t.textContent = g[1];
+        parent.appendChild(t);
+        barre.appendChild(parent);
+      }
+      g[2].forEach(function (o) {
+        var a = document.createElement('a');
+        a.href = o[0];
+        a.textContent = o[1];
+        if (o[0] === ici) a.setAttribute('aria-current', 'page');
+        parent.appendChild(a);
+      });
+    });
+    wrap.appendChild(barre);
+    return true;
+  });
+}
+
 (function () {
+  ongletsPage();
+
   // Les animations restent actives même si l'appareil demande moins d'animations (choix voulu, 22/11/2026).
   var reduit = false;
   // Mode « capture » (?capture dans l'adresse) : page affichée d'un coup, sans fenêtre d'accueil,
@@ -246,6 +293,12 @@ function idsProjets(doc) {
     var noeuds = [], w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
     var souris = { x: -999, y: -999 };
     var couleur = function (nom) { return getComputedStyle(racine).getPropertyValue(nom).trim() || '120,100,255'; };
+    // couleurs du thème lues une fois, puis à chaque changement de thème (et non à chaque image)
+    var c1 = '', c2 = '';
+    var lireCouleurs = function () { c1 = couleur('--node'); c2 = couleur('--node2'); };
+    lireCouleurs();
+    new MutationObserver(lireCouleurs).observe(racine, { attributes: true, attributeFilter: ['data-theme'] });
+    sombreSysteme.addEventListener('change', lireCouleurs);
     var taille = function () {
       var r = canvas.getBoundingClientRect();
       w = r.width; h = r.height;
@@ -266,7 +319,6 @@ function idsProjets(doc) {
       }
     };
     var dessiner = function () {
-      var c1 = couleur('--node'), c2 = couleur('--node2');
       ctx.clearRect(0, 0, w, h);
       var cx = w / 2, cy = h / 2, max = Math.min(w, h) * 0.5, lien = Math.min(w, h) * 0.2;
       for (var i = 0; i < noeuds.length; i++) {

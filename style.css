@@ -137,7 +137,6 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--line-strong) var(--bg)}
 body{
   margin:0;color:var(--ink);
-  background-color:var(--bg);
   isolation:isolate;
   font:400 17px/1.65 "Point median","Overpass",system-ui,-apple-system,"Segoe UI",sans-serif;
   font-variant-numeric:tabular-nums;
@@ -181,10 +180,10 @@ main p,main li,main dd{text-align:left;hyphens:manual;-webkit-hyphens:manual}
 .wrap{max-width:1140px;margin:0 auto;padding:0 1.5rem}
 
 /* ---------- En-tête : bandeau de signalétique, plein, filet épais en bas ---------- */
-header.site{position:sticky;top:0;z-index:30;background:var(--header-bg);border-bottom:3px solid var(--ink)}
+header.site{border-bottom:3px solid var(--ink)}
 header.site>.wrap{
   display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  min-height:64px;padding-top:.4rem;padding-bottom:.4rem;
+  padding-top:.4rem;padding-bottom:.4rem;
 }
 /* Nom dans l'en-tête : prénom normal + nom en gras, comme un nom de station */
 .logo{
@@ -203,14 +202,14 @@ nav a{
 }
 nav a:hover{color:var(--ink);background:var(--surface)}
 nav a[aria-current="page"]{color:var(--ink);font-weight:800}
-nav a[aria-current="page"]::after{content:"";position:absolute;left:.8rem;right:.8rem;bottom:-.55rem;height:5px;border-radius:3px;background:var(--line-color,var(--ink))}
+nav a[aria-current="page"]::after{content:"";position:absolute;left:.8rem;right:.8rem;border-radius:3px;background:var(--line-color,var(--ink))}
 nav a[href="e5.html"]{--line-color:var(--l-e5)}
 nav a[href="e6.html"]{--line-color:var(--l-e6)}
 nav a[href="entreprise.html"]{--line-color:var(--l-stages)}
 nav a[href="veille.html"]{--line-color:var(--l-veille)}
 
 .contact-toggle,.theme-toggle,.menu-toggle{
-  position:relative;flex:none;width:40px;height:40px;border-radius:50%;cursor:pointer;
+  position:relative;flex:none;width:40px;height:40px;cursor:pointer;
   display:grid;place-items:center;overflow:hidden;color:var(--ink);
   background:var(--station);border:2px solid var(--ink);
   transition:background .2s ease,color .2s ease;
@@ -235,16 +234,13 @@ header.site.menu-open .menu-toggle .fermer{opacity:1;transform:none}
    (classe .subbar-visible ajoutée par script.js). Positionnée sous la barre principale
    sans prendre de place, pour ne pas faire sauter la page quand elle apparaît. */
 .subbar{
-  position:absolute;left:0;right:0;top:100%;margin-top:3px;background:var(--header-bg);
+  position:absolute;left:0;right:0;top:100%;
   opacity:0;visibility:hidden;transform:translateY(-10px);
   transition:opacity .3s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s linear .35s;
 }
 header.site.subbar-visible .subbar{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s}
 header.site .subbar .wrap{
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1.5rem;
-  width:calc(100% - 3rem);padding:.35rem .4rem .35rem 1rem;
-  background:var(--header-bg);border:1px solid var(--line);border-radius:14px;
-  
 }
 .subbar a{font-size:.86rem;font-weight:500;text-decoration:none;color:var(--muted);line-height:1.45}
 .subbar a:hover{color:var(--ink)}
@@ -256,19 +252,19 @@ header.site .subbar .wrap{
 /* ---------- Structure et titres de section ---------- */
 main{padding:2rem 0 6rem;flex:1}
 section{margin-bottom:6rem}
-main section>h2,main .about>div>h2{display:flex;align-items:center;gap:.85rem;margin-bottom:2rem}
-/* marqueur de station : disque blanc cerclé d'encre */
+main section>h2,main .about>div>h2{display:flex;align-items:center;margin-bottom:2rem}
+/* marqueur de station devant les titres de section (forme et couleur : voir « Titres de section » plus bas) */
 main section>h2::before,main .about>div>h2::before{
-  content:"";flex:none;width:.72em;height:.72em;border-radius:50%;
-  background:var(--station);border:.16em solid var(--ink);box-sizing:border-box;
+  content:"";flex:none;
+  box-sizing:border-box;
 }
 main section>h2::after,main .about>div>h2::after{content:"";flex:1;height:3px;border-radius:2px;background:var(--ink);opacity:.9}
 
 /* ---------- Accueil : hero (nom + plan de lignes) ---------- */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 3rem;align-items:end;padding:1.8rem 0 1rem;margin-bottom:1rem;position:relative}
-.hero h1{margin-bottom:.2em;font-size:clamp(2.7rem,6.6vw,5.4rem);line-height:.92;letter-spacing:-.04em}
-.hero .role{margin:0 0 1.1rem;font-weight:700;font-size:1.15rem;color:var(--ink2)}
-.hero p:not(.role){color:var(--muted);font-size:1.08rem;max-width:58ch;margin-bottom:0}
+.hero{display:grid;position:relative}
+.hero h1{letter-spacing:-.04em}
+.hero .role{font-weight:700;font-size:1.15rem;color:var(--ink2)}
+.hero p:not(.role){color:var(--muted);font-size:1.08rem;margin-bottom:0}
 .btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
 .btn{
   display:inline-flex;align-items:center;gap:.55rem;padding:.8rem 1.35rem;border-radius:999px;
@@ -298,7 +294,7 @@ main section>h2::after,main .about>div>h2::after{content:"";flex:1;height:3px;bo
 .btn-menu:hover .chevron,.btn-menu:focus-within .chevron,.btn-menu.open .chevron{transform:rotate(180deg)}
 .btn-menu-list>a{
   display:flex;align-items:center;gap:.8rem;padding:.55rem .8rem .55rem .55rem;border-radius:6px;
-  color:var(--ink);text-decoration:none;text-align:left;transition:background .15s ease;
+  color:var(--ink);text-decoration:none;text-align:left;
 }
 .btn-menu-list>a:hover,.btn-menu-list>a:focus-visible{background:var(--surface)}
 .btn-menu-list .pastille{
@@ -341,7 +337,7 @@ main section>h2::after,main .about>div>h2::after{content:"";flex:1;height:3px;bo
 .timeline li{position:relative;margin-bottom:2.2rem}
 .timeline li:last-child{margin-bottom:0}
 .timeline li::before{
-  content:"";position:absolute;left:-2.4rem;top:.15rem;width:1.65rem;height:1.65rem;border-radius:50%;
+  content:"";position:absolute;left:-2.4rem;top:.15rem;width:1.65rem;height:1.65rem;
   background:var(--station);border:4px solid var(--ink);box-sizing:border-box;
 }
 .timeline h3{margin:0 0 .2rem;font-size:1.2rem}
@@ -354,13 +350,13 @@ main section>h2::after,main .about>div>h2::after{content:"";flex:1;height:3px;bo
 .page-title{position:relative;padding:4.5rem 0 0;margin-bottom:3.5rem}
 .page-title h1{font-size:clamp(2.3rem,5vw,3.8rem);margin-bottom:.8rem}
 .page-title p{color:var(--muted);font-size:1.1rem;max-width:60ch;margin:0}
-.page-title::after{content:"";display:block;margin-top:2.5rem;height:1px;background:var(--line-strong)}
+.page-title::after{content:"";display:block;margin-top:2.5rem}
 
 /* ---------- Fiches projets / missions / stages ---------- */
-.projets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:1.25rem}
+.projets{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:1.25rem}
 .projet{
   position:relative;overflow:hidden;
-  background:var(--card-glass);border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem 1.7rem 1.5rem;
+  background:var(--card-glass);border-radius:var(--radius);padding:1.7rem 1.7rem 1.5rem;
   display:flex;flex-direction:column;box-shadow:var(--shadow);
   transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease;
 }
@@ -472,11 +468,10 @@ td:first-child{white-space:nowrap;font-family:"Point median","Overpass",sans-ser
 .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem}
 .contact-card{
   display:flex;align-items:center;gap:1rem;padding:1.25rem 1.35rem;color:var(--ink);text-decoration:none;
-  background:var(--card-glass);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
   transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
 }
-a.contact-card:hover{border-color:var(--ink);background:var(--surface)}
-.contact-card .ico{flex:none;width:48px;height:48px;border-radius:50%;background:var(--station);color:var(--ink);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center}
+
+.contact-card .ico{flex:none;width:48px;height:48px;background:var(--station);color:var(--ink);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center}
 .contact-card svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .contact-card small{display:block;color:var(--muted);font:700 .8rem/1.6 "Point median","Overpass",sans-serif}
 .contact-card strong{font-weight:800;overflow-wrap:anywhere;font-size:.92rem;line-height:1.4}
@@ -500,10 +495,8 @@ a.contact-card:hover{border-color:var(--ink);background:var(--surface)}
 /* ---------- Bouton « retour en haut » ---------- */
 .to-top{
   position:fixed;right:1.5rem;bottom:1.5rem;z-index:20;
-  width:52px;height:52px;border:0;border-radius:16px;cursor:pointer;
-  display:grid;place-items:center;color:#fff;
-  background:var(--accent);
-  box-shadow:var(--shadow);
+  width:52px;height:52px;cursor:pointer;
+  display:grid;place-items:center;
   opacity:0;visibility:hidden;transform:translateY(24px) scale(.7);
   transition:opacity .3s ease,transform .45s cubic-bezier(.16,1,.3,1),visibility 0s linear .45s,box-shadow .2s ease;
 }
@@ -521,13 +514,10 @@ footer.site{border-top:1px solid var(--line);background:var(--card-glass);color:
 
 /* ---------- Adaptation tablette / mobile ---------- */
 @media (max-width:960px){
-  header.site>.wrap{position:relative}
   .menu-toggle{display:grid}
   .header-actions nav{
     position:absolute;left:0;right:0;top:calc(100% + .5rem);
-    background:var(--card);border:1px solid var(--line-strong);border-radius:18px;padding:.5rem;
-    
-    box-shadow:0 20px 40px -20px rgba(20,10,80,.5);
+    padding:.5rem;
     opacity:0;visibility:hidden;transform:translateY(-8px);
     transition:opacity .2s ease,transform .25s ease,visibility 0s linear .25s;
   }
@@ -542,10 +532,8 @@ footer.site{border-top:1px solid var(--line);background:var(--card-glass);color:
   .page-title{padding-top:2.5rem;margin-bottom:2.5rem}
   section{margin-bottom:4rem}
   .to-top{right:1rem;bottom:1rem;width:48px;height:48px}
-  main section>h2{gap:.7rem}
 }
 @media (max-width:520px){
-  header.site>.wrap,header.site .subbar .wrap{width:calc(100% - 2rem)}
   .wrap{padding:0 1rem}
 }
 
@@ -564,7 +552,7 @@ footer.site{border-top:1px solid var(--line);background:var(--card-glass);color:
   header.site>.wrap{gap:.4rem;padding-left:.35rem;padding-right:.45rem}
   .logo{font-size:.98rem;padding-left:.45rem;padding-right:.2rem}
   .header-actions{gap:.35rem}
-  .contact-toggle,.theme-toggle,.menu-toggle{width:36px;height:36px;border-radius:11px}
+  .contact-toggle,.theme-toggle,.menu-toggle{width:36px;height:36px}
 }
 
 /* Deux logos (Econocom + EPV) centrés dans le bandeau, séparés par un trait fin */
@@ -781,7 +769,7 @@ main section > .lien-rapport{margin-top:.4rem}
   padding:.38rem .8rem;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--ink2);
 }
 .parcours-badges svg{width:16px;height:16px;flex:none;fill:var(--d-sys)}
-.parcours-badges .badge-mention{border-color:color-mix(in srgb,var(--d-sys) 45%,var(--line));background:color-mix(in srgb,var(--d-sys) 10%,var(--card))}
+.parcours-badges .badge-mention{border-color:color-mix(in srgb,var(--d-sys) 45%,var(--line))}
 .parcours-badges .badge-ptech strong{
   font-family:"Point median","Overpass",sans-serif;font-size:.74rem;font-weight:500;letter-spacing:.02em;
   color:var(--accent-ink);background:var(--accent2);padding:.08rem .45rem;border-radius:6px;
@@ -869,7 +857,7 @@ main section > .lien-rapport{margin-top:.4rem}
 
 /* --- Compétences du référentiel BTS SIO mobilisées pendant un stage --- */
 .comp-score{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;margin:-1rem 0 1.4rem;color:var(--muted);line-height:1.45}
-.comp-score strong{font-family:"Point median","Overpass",sans-serif;font-size:1.5rem;color:var(--accent-text);margin-right:.15rem}
+.comp-score strong{font-family:"Point median","Overpass",sans-serif;font-size:1.5rem;color:var(--accent-text)}
 .comp-jauge{display:inline-flex;gap:4px}
 .comp-jauge i{width:22px;height:6px;border-radius:3px;background:var(--line-strong)}
 .comp-jauge i.on{background:var(--accent)}
@@ -987,8 +975,7 @@ html.visionneuse-ouverte{overflow:hidden}
 /* ---------- Accueil : certifications ---------- */
 .certifs-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:1.2rem}
 .certif{
-  display:flex;align-items:center;gap:1.4rem;padding:1.4rem 1.5rem;border-radius:var(--radius);
-  background:var(--card-glass);border:1px solid var(--line);box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:1.4rem;padding:1.4rem 1.5rem;
   transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
 }
 .certif:hover{}
@@ -996,7 +983,7 @@ html.visionneuse-ouverte{overflow:hidden}
 .certif:hover .certif-badge{transform:rotate(-4deg) scale(1.04)}
 .certif-corps{min-width:0}
 main .certif-corps p{text-align:left;hyphens:manual;-webkit-hyphens:manual}
-.certif-org{margin:0 0 .2rem;font:500 .74rem "Point median","Overpass",sans-serif;color:var(--accent2-text)}
+.certif-org{margin:0 0 .2rem;font:500 .74rem "Point median","Overpass",sans-serif}
 .certif h3{margin:0 0 .25rem;font-size:1.15rem}
 .certif-date{margin:0 0 .6rem;font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .certif-desc{margin:0 0 .9rem;font-size:.9rem;color:var(--muted);line-height:1.5}
@@ -1011,7 +998,7 @@ main .skills-intro{margin:-1rem 0 2rem;color:var(--muted);text-align:left}
   color:var(--ink);padding:.25rem .75rem .25rem .3rem;border-radius:999px;background:var(--card);border:2px solid var(--c);
   transition:background .2s ease,color .2s ease;position:relative;z-index:1
 }
-.preuves a::before{content:"";flex:none;width:1.05rem;height:1.05rem;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 3px var(--card)}
+.preuves a::before{content:"";flex:none;width:1.05rem;height:1.05rem;background:var(--c);box-shadow:inset 0 0 0 3px var(--card)}
 .preuves a[href^="projet-"],.preuves a[href^="e5"]{--c:var(--l-e5)}
 .preuves a[href^="projet-lumivia"],.preuves a[href^="e6"]{--c:var(--l-e6)}
 .preuves a[href^="#certif"],.preuves a[href^="veille"]{--c:var(--l-veille)}
@@ -1024,7 +1011,6 @@ main .skills-intro{margin:-1rem 0 2rem;color:var(--muted);text-align:left}
   max-width:min(360px,calc(100vw - 7rem));padding:.6rem 1.1rem .6rem .65rem;border-radius:16px;text-decoration:none;
   background:var(--card);border:1.5px solid color-mix(in srgb,var(--page-accent,var(--accent)) 55%,transparent);color:var(--ink);
   box-shadow:var(--shadow-hover);
-  
   opacity:0;transform:translateX(-24px);
   transition:opacity .3s ease,transform .45s cubic-bezier(.16,1,.3,1),border-color .2s ease,box-shadow .2s ease;
 }
@@ -1059,7 +1045,6 @@ main .skills-intro{margin:-1rem 0 2rem;color:var(--muted);text-align:left}
   font:500 .76rem "Point median","Overpass",sans-serif;
   color:var(--accent-text);background:var(--accent-soft);
 }
-main .page-title .projet-kicker{font-size:.76rem;color:var(--accent-text);margin:0 0 1.1rem}
 
 /* Fiche d'identité du projet */
 .projet-fiche{display:flex;flex-wrap:wrap;gap:1rem;margin:0 0 1.2rem}
@@ -1068,9 +1053,8 @@ main .page-title .projet-kicker{font-size:.76rem;color:var(--accent-text);margin
 .projet-fiche>div:has(.outils-logos li:nth-child(3)){flex:2 1 320px}
 .projet-fiche div{
   padding:1.1rem 1.25rem;border-radius:14px;background:var(--card-glass);border:1px solid var(--line);box-shadow:var(--shadow);
-  
 }
-.projet-fiche dt{margin:0 0 .35rem;font:500 .7rem "Point median","Overpass",sans-serif;color:var(--accent2-text)}
+.projet-fiche dt{margin:0 0 .35rem;font:500 .7rem "Point median","Overpass",sans-serif}
 .projet-fiche dd{margin:0;font-weight:500;color:var(--ink);line-height:1.45;text-align:left}
 
 /* Chiffres clés */
@@ -1255,7 +1239,7 @@ table.risques td:last-child,table.risques th:last-child{text-align:center;white-
 .onglets-groupe{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem}
 .onglets-groupe+.onglets-groupe{border-left:1px solid var(--line);padding-left:.6rem}
 .onglets-titre{display:inline-block;padding:.12rem .45rem;border-radius:6px;font:600 .7rem "Point median","Overpass",sans-serif;letter-spacing:.05em;color:var(--accent2-text);background:var(--accent2-soft);margin-right:.2rem}
-.stage-autres-groupes .onglets{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .5rem;padding:.35rem .45rem;border:1px solid var(--line);border-radius:14px;background:var(--card-glass);}
+.stage-autres-groupes .onglets{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .5rem;padding:.35rem .45rem;border:1px solid var(--line);border-radius:14px;background:var(--card-glass)}
 .stage-autres-groupes .onglets a{padding:.3rem .8rem;border-radius:9px;font-size:.86rem;font-weight:500;text-decoration:none;color:var(--muted);line-height:1.45;transition:color .15s ease,background .15s ease}
 .stage-autres-groupes .onglets a:hover{color:var(--ink);background:var(--accent-soft)}
 .stage-autres-groupes .onglets a[aria-current="page"]{background:var(--accent-soft);color:var(--accent-text);font-weight:600}
@@ -1321,34 +1305,34 @@ main .comp-liste li{text-align:left}
 
 /* ---------- Fenêtre de détail d'une mission (dialog.fiche) ---------- */
 html.fiche-ouverte{overflow:hidden}
-dialog.fiche{width:min(560px,calc(100% - 2rem));max-height:calc(100dvh - 3rem);padding:1.6rem 1.6rem 1.2rem;border:1px solid var(--line-strong);border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.55);overflow:auto}
-dialog.fiche::backdrop{background:rgba(8,7,26,.6);}
+dialog.fiche{width:min(560px,calc(100% - 2rem));max-height:calc(100dvh - 3rem);padding:1.6rem 1.6rem 1.2rem;color:var(--ink);overflow:auto}
+
 dialog.fiche[open]{animation:fiche-entree .22s cubic-bezier(.2,.8,.2,1)}
 @keyframes fiche-entree{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
-.fiche-fermer{position:absolute;top:1rem;right:1rem;display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer}
-.fiche-fermer:hover{background:var(--accent-soft);color:var(--ink)}
+.fiche-fermer{position:absolute;top:1rem;right:1rem;display:grid;place-items:center;cursor:pointer}
+
 .fiche svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fiche-tete{display:flex;align-items:center;gap:.9rem;margin:0 2.2rem 1.1rem 0}
-.fiche-icone{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:13px;color:var(--accent-text);background:var(--accent-soft);border:1px solid var(--line)}
+.fiche-icone{flex:none;display:grid;place-items:center}
 .fiche-icone svg{width:22px;height:22px}
-.fiche-cat{display:inline-block;margin-bottom:.3rem;padding:.12rem .5rem;border-radius:6px;font:600 .7rem "Point median","Overpass",sans-serif;letter-spacing:.03em;color:var(--accent-text);background:var(--accent-soft)}
-.fiche-titre{margin:0;font:700 1.3rem/1.25 "Point median","Overpass",sans-serif;letter-spacing:-.015em}
+.fiche-cat{display:inline-block;margin-bottom:.3rem;font:600 .7rem "Point median","Overpass",sans-serif}
+.fiche-titre{margin:0;font:700 1.3rem/1.25 "Point median","Overpass",sans-serif}
 .fiche-titre::before{content:none!important}
-.fiche-pratique{padding:.95rem 1.1rem;border:1px solid var(--line);border-radius:14px;background:var(--card-glass);margin-bottom:1.1rem}
-.fiche-sous{margin:0 0 .6rem;font:600 .7rem "Point median","Overpass",sans-serif;color:var(--accent2-text)}
+.fiche-pratique{padding:.95rem 1.1rem;margin-bottom:1.1rem}
+.fiche-sous{margin:0 0 .6rem;font:600 .7rem "Point median","Overpass",sans-serif}
 .fiche-pratique ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
 .fiche-pratique li{position:relative;padding-left:1.6rem;font-size:.9rem;line-height:1.5;text-align:left}
 .fiche-pratique li::before{content:"";position:absolute;left:0;top:.18rem;width:1rem;height:1rem;border-radius:50%;border:1.5px solid var(--accent2);background:radial-gradient(circle,var(--accent2) 0 2.5px,transparent 3px)}
 .fiche-tags{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
-.fiche-tags li{padding:.22rem .6rem;border:1px solid var(--line);border-radius:7px;font:500 .74rem "Point median","Overpass",sans-serif;color:var(--muted)}
-.fiche-pied{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;padding-top:1rem;border-top:1px solid var(--line)}
+.fiche-tags li{padding:.22rem .6rem;border:1px solid var(--line);font:500 .74rem "Point median","Overpass",sans-serif}
+.fiche-pied{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;padding-top:1rem}
 .fiche-nav{display:flex;align-items:center;gap:.6rem}
 .fiche-nav[hidden]{display:none}
-.fiche-nav button{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line-strong);border-radius:50%;background:var(--card-glass);color:var(--ink);cursor:pointer}
-.fiche-nav button:hover{border-color:var(--accent);color:var(--accent-text)}
-.fiche-compte{font:500 .8rem "Point median","Overpass",sans-serif;color:var(--muted)}
-.fiche-lien{display:inline-flex;align-items:center;gap:.4rem;margin-left:auto;font-weight:600;font-size:.88rem;color:var(--accent-text);text-decoration:none}
-.fiche-lien:hover{text-decoration:underline}
+.fiche-nav button{display:grid;place-items:center;cursor:pointer}
+
+.fiche-compte{font:500 .8rem "Point median","Overpass",sans-serif}
+.fiche-lien{display:inline-flex;align-items:center;gap:.4rem;margin-left:auto;font-size:.88rem;text-decoration:none}
+
 .fiche-lien svg{width:16px;height:16px}
 .fiche.fiche-charge .fiche-corps{opacity:.4;transition:opacity .15s}
 .fiche-resume{margin:0;font-size:.95rem;line-height:1.6;text-align:left}
@@ -1447,12 +1431,11 @@ main section{scroll-margin-top:6rem}
 .projet-fiche+section{margin-top:4rem}
 .projet-fiche dt{font-weight:700;font-size:.82rem;color:var(--muted)}
 .certif-org{font-weight:700;color:var(--muted)}
-.to-top{border-radius:50%;background:var(--station);color:var(--ink);border:3px solid var(--ink);box-shadow:none}
+.to-top{background:var(--station);color:var(--ink);border:3px solid var(--ink);box-shadow:none}
 .to-top:hover{background:var(--ink);color:var(--bg);box-shadow:none}
 
 .parcours-badges .badge-mention{border:2px solid var(--ink);background:var(--card)}
 
-main section>h2::before,main .about>div>h2::before{border-radius:.16em}
 .timeline li::before{border-radius:5px}
 .preuves a::before{border-radius:3px}
 
@@ -1537,7 +1520,6 @@ main section>h2::before,main .about>div>h2::before{border-radius:.16em}
 .port-etiquette small{font-weight:500;font-size:.76rem;color:#464b51}
 .port.libre .port-etiquette{background:transparent;border:1px dashed rgba(255,255,255,.14)}
 .port.libre .port-num{color:rgba(255,255,255,.5)}
-.port.travaux .port-etiquette{border:2px dashed #8a8f95}
 /* prise RJ45 (keystone) : ouverture noire, 8 contacts dorés au fond, encoche du clip, LED de lien */
 .prise{
   position:relative;display:block;align-self:center;width:min(100%,3.7rem);height:1.8rem;margin-bottom:12px;border-radius:3px;
@@ -1559,7 +1541,6 @@ main section>h2::before,main .about>div>h2::before{border-radius:.16em}
 .port>a:hover .prise-fiche,.port>a:focus-visible .prise-fiche{transform:translate(-50%,-3px)}
 .port>a:hover .port-etiquette,.port>a:focus-visible .port-etiquette{outline:3px solid var(--c);outline-offset:1px}
 .port>a:focus-visible{outline:none}
-.port.travaux .led{background:#d9a400}
 /* liaison externe : deux ports SFP vers le CV et le contact */
 .uplinks{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.5rem .55rem}
 .uplinks a{display:inline-flex;align-items:center;gap:.6rem;min-height:2.6rem;padding:.3rem 1rem .3rem .35rem;border-radius:4px;background:var(--etiquette);color:var(--etiquette-ink);font-weight:800;font-size:.9rem;text-decoration:none;transition:transform .2s cubic-bezier(.16,1,.3,1)}
@@ -1656,7 +1637,6 @@ footer.site .plan-site .plan-menu a:hover,footer.site .plan-site .plan-menu a:fo
 
 footer.site .plan-site a::after{display:none}
 
-
 /* Téléphone : zones tactiles d'au moins 44px */
 @media (max-width:760px){
   .preuves a{min-height:44px;padding-top:.4rem;padding-bottom:.4rem}
@@ -1670,7 +1650,7 @@ footer.site .plan-site a::after{display:none}
    flèche vers la baie du parcours
    ========================================================================== */
 .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:2rem 3rem;
-  min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);padding:2rem 0 5.5rem;margin-bottom:2rem}
+  padding:2rem 0 5.5rem;margin-bottom:2rem}
 .hero h1{font-size:clamp(3rem,6.4vw,5.6rem);line-height:.95;margin-bottom:.35em}
 .hero .role{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.2rem}
 /* LED de lien allumée, comme sur un port câblé (fixe, sans pulsation) */
@@ -1687,7 +1667,7 @@ footer.site .plan-site a::after{display:none}
 section.baie{margin:0 0 6rem;padding-top:1.2rem;scroll-margin-top:6rem}
 section.baie .baie-titre{font-size:1rem}
 @media (max-width:900px){
-  .hero{grid-template-columns:minmax(0,1fr);min-height:0;padding:1.5rem 0 4.5rem;gap:1.2rem}
+  .hero{grid-template-columns:minmax(0,1fr);padding:1.5rem 0 4.5rem;gap:1.2rem}
   .hero>div:first-child{display:block}
   .hero-visual{order:-1;justify-self:center;max-width:340px}
 }
