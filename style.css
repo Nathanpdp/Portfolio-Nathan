@@ -1211,7 +1211,7 @@ main .signaux li{text-align:left}
 .console{max-width:100%}
 
 /* ---------- Niveaux de risque (étude critique) ---------- */
-:root{--r-haut:#a51f26;--r-moyen:#8a4600;--r-faible:#126632}
+:root{--r-haut:#c0262d;--r-moyen:#b35a00;--r-faible:#17803d}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--r-haut:#ff8b8b;--r-moyen:#ffb866;--r-faible:#6fe3a0}}
 :root[data-theme="dark"]{--r-haut:#ff8b8b;--r-moyen:#ffb866;--r-faible:#6fe3a0}
 .chiffres strong small{font-size:.5em;letter-spacing:0;opacity:.85}
@@ -1221,8 +1221,11 @@ table.risques tr.risque-faible{--r:var(--r-faible)}
 table.risques tbody tr{background:color-mix(in srgb,var(--r) 8%,transparent)}
 table.risques tbody td:first-child{box-shadow:inset 4px 0 0 var(--r);color:var(--ink)}
 table.risques td:last-child,table.risques th:last-child{text-align:center;white-space:nowrap}
-.niveau{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .7rem;border-radius:999px;font:600 .78rem "Point median","Overpass",sans-serif;color:var(--r);background:color-mix(in srgb,var(--r) 15%,transparent);border:1px solid color-mix(in srgb,var(--r) 40%,transparent)}
-.niveau::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--r)}
+.niveau{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .75rem;border-radius:999px;font:700 .78rem "Point median","Overpass",sans-serif;color:#fff;background:var(--r);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.niveau::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:currentColor;opacity:.85}
+/* pastille pleine : texte blanc sur la couleur vive en clair, texte foncé sur la couleur pastel en sombre (contraste ≥ 4,5:1) */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .niveau{color:#16181b}}
+:root[data-theme="dark"] .niveau{color:#16181b}
 .table-scroll:has(table.risques)+p{margin-top:.75rem}
 
 /* ---------- Scores Lighthouse colorés ---------- */
@@ -1998,7 +2001,7 @@ dialog.fiche.fiche-detail{width:min(900px,calc(100% - 2rem))}
 .onglets-groupe[data-titre="Épreuve E6"] .onglets-titre{background:var(--l-e6);color:var(--l-ink-e5);font-weight:800}
 
 /* E6 réalisation 2 : plan d'adressage, une couleur par zone */
-table.plan-adressage th.zone{vertical-align:middle;font:800 1.19rem "Point median","Overpass",sans-serif;color:var(--l-ink-e5);border-right:1px solid var(--line)}
+table.plan-adressage th.zone{vertical-align:middle;text-align:center;font:800 1.19rem "Point median","Overpass",sans-serif;color:var(--l-ink-e5);border-right:1px solid var(--line)}
 table.plan-adressage .z-admin{background:var(--l-stages)}
 table.plan-adressage .z-equipe{background:var(--l-e6)}
 table.plan-adressage .z-dmz,table.plan-adressage .z-fw{background:var(--l-veille)}
