@@ -1485,7 +1485,7 @@ main section>h2::before,main .about>div>h2::before{border-radius:.16em}
 /* panneau : façade brossée, oreilles vissées sur les montants, étiquette, rangée de ports, passe-câbles à brosse en bas */
 .panneau{
   --c:var(--l-stages);
-  position:relative;display:grid;grid-template-columns:var(--rail) 8.6rem minmax(0,1fr) var(--rail);grid-template-rows:auto;align-items:stretch;
+  position:relative;display:grid;grid-template-columns:var(--rail) 10.2rem minmax(0,1fr) var(--rail);grid-template-rows:auto;align-items:stretch;
   border-radius:3px;padding-bottom:13px;
   background:
     repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px),
@@ -1493,7 +1493,7 @@ main section>h2::before,main .about>div>h2::before{border-radius:.16em}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(0,0,0,.55),0 2px 3px -1px rgba(0,0,0,.6);
 }
 .panneau::after{
-  content:"";position:absolute;left:calc(var(--rail) + 8.6rem);right:calc(var(--rail) + .55rem);bottom:3px;height:11px;border-radius:2px;
+  content:"";position:absolute;left:calc(var(--rail) + 10.2rem);right:calc(var(--rail) + .55rem);bottom:3px;height:11px;border-radius:2px;
   background:
     linear-gradient(transparent 45%,#050607 45% 55%,transparent 55%),
     repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px),
@@ -1574,10 +1574,10 @@ main section>h2::before,main .about>div>h2::before{border-radius:.16em}
 .baie .panneau:nth-child(3) .prise-fiche{animation-delay:.16s}
 .baie .panneau:nth-child(4) .prise-fiche{animation-delay:.24s}
 @keyframes branche-fiche{from{transform:translate(-50%,-14px);opacity:0}to{transform:translateX(-50%);opacity:1}}
-/* petit ordinateur (921 à 1000 px) : 7 ports sur une rangée, noms un peu plus petits pour que « technologique » tienne */
+/* petit ordinateur (921 à 1000 px) : 7 ports sur une rangée, noms un peu plus petits pour que « technologique » tienne à côté de « Veille et certification » */
 @media (min-width:921px) and (max-width:1000px){
-  .port-etiquette{padding:.25rem .26rem}
-  .port-nom{font-size:.75rem}
+  .port-etiquette{padding:.25rem .24rem}
+  .port-nom{font-size:.72rem}
 }
 /* tablette et téléphone (jusqu'à 920 px) : 4 puis 2 ports par rangée, ports libres masqués */
 @media (max-width:920px){
