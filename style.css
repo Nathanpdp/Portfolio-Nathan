@@ -2010,8 +2010,31 @@ dialog.fiche.fiche-detail{width:min(900px,calc(100% - 2rem))}
   .subbar .onglets:has([data-titre="Stages du lycée"]){display:contents}
   .subbar .onglets-groupe[data-titre="Stages du lycée"]{flex-basis:100%}
 }
-@media (max-width:600px){
-  .subbar .onglets-groupe[data-titre^="Stages"] a{padding:.2rem .4rem;font-size:.8rem}
+@media (max-width:700px){
+  /* téléphone : deux lignes, BTS à droite du retour, les cinq stages du lycée répartis dessous */
+  header.site .subbar .wrap:has([data-titre="Stages du lycée"]){padding:.3rem .6rem;gap:.25rem .4rem}
+  .subbar .onglets-groupe[data-titre^="Stages"]{flex-wrap:nowrap;gap:.1rem}
+  .subbar .onglets-groupe[data-titre^="Stages"] a{padding:.35rem .4rem;font-size:.8rem;white-space:nowrap}
+  .subbar .onglets-groupe[data-titre="Stages de BTS"]{margin-left:auto}
+  .subbar .onglets-groupe[data-titre="Stages du lycée"]{justify-content:space-between;border-top:1px solid var(--line);padding-top:.25rem}
+  .subbar .onglets-groupe[data-titre="Stages du lycée"] .onglets-titre{display:none}
+  .subbar .onglets-groupe[data-titre="Stages du lycée"] a{padding-inline:.3rem}
+}
+@media (max-width:700px){
+  /* mêmes deux lignes pour les onglets du haut de page */
+  .stage-autres-groupes .onglets:has([data-titre="Stages du lycée"]){gap:.25rem}
+  .stage-autres-groupes .onglets-groupe[data-titre^="Stages"]{flex:1 0 100%;flex-wrap:nowrap;gap:.1rem}
+  .stage-autres-groupes .onglets-groupe[data-titre^="Stages"] a{padding:.35rem .4rem;font-size:.8rem;white-space:nowrap}
+  .stage-autres-groupes .onglets-groupe[data-titre="Stages du lycée"]{justify-content:space-between;border-top:1px solid var(--line);padding-top:.25rem}
+  .stage-autres-groupes .onglets-groupe[data-titre="Stages du lycée"] .onglets-titre{display:none}
+}
+@media (max-width:429px){
+  :is(.subbar,.stage-autres-groupes) .onglets-groupe[data-titre="Stages du lycée"] a{font-size:.72rem;padding-inline:.2rem}
+}
+@media (max-width:374px){
+  .subbar .onglets-groupe[data-titre="Stages de BTS"] .onglets-titre{display:none}
+  .subbar .onglets-groupe[data-titre="Stages de BTS"] a,.subbar .wrap:has([data-titre="Stages du lycée"]) .retour{font-size:.72rem}
+  :is(.subbar,.stage-autres-groupes) .onglets-groupe[data-titre="Stages du lycée"] a{font-size:clamp(.6rem,3.3vw,.7rem);padding-inline:.1rem}
 }
 .onglets-groupe[data-titre="Épreuve E5"] .onglets-titre{background:var(--l-e5);color:var(--l-ink-e5);font-weight:800}
 .onglets-groupe[data-titre="Épreuve E6"] .onglets-titre{background:var(--l-e6);color:var(--l-ink-e5);font-weight:800}
