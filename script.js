@@ -23,7 +23,7 @@ function idsProjets(doc) {
 var ONGLETS = [
   [['Épreuve E5', 'E5', [['projet-portfolio.html', 'Portfolio'], ['projet-audit.html', 'Étude critique'], ['projet-nathphone.html', 'NathPhone'], ['projet-acl.html', 'ACL IPv4'], ['projet-stadium.html', 'Réseau VLAN']]],
    ['Épreuve E6', 'E6', [['projet-lumivia.html', 'Lumivia'], ['projet-infrastructure.html', 'StadiumCompany']]]],
-  [[null, null, [['stage1.html', 'Stage 1re année'], ['stage2.html', 'Stage 2e année']]]],
+  [[null, null, [['stage1.html', 'Stage 1re année'], ['stage2.html', 'Stage 2e année'], ['mission-videosurveillance.html', 'Vidéosurveillance (Sertech)']]]],
   [[null, null, [['stage-terminale.html', 'Terminale'], ['stage-premiere-2.html', 'Première-2'], ['stage-premiere-1.html', 'Première-1'], ['stage-seconde-2.html', 'Seconde-2'], ['stage-seconde-1.html', 'Seconde-1']]]]
 ];
 function ongletsPage() {
@@ -824,7 +824,8 @@ function ongletsPage() {
       ['Mon parcours', 'entreprise.html#parcours-entreprise'],
       ['Stages de BTS SIO', 'entreprise.html#stages-bts', [
         ['Stage de 1re année', 'stage1.html'],
-        ['Stage de 2e année', 'stage2.html']
+        ['Stage de 2e année', 'stage2.html'],
+        ['Vidéosurveillance d’un centre de tri', 'mission-videosurveillance.html']
       ]],
       ['Stages du lycée', 'entreprise.html#stages-lycee', [
         ['Terminale', 'stage-terminale.html'],
