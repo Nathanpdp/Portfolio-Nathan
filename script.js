@@ -811,7 +811,10 @@ function ongletsPage() {
         ['Bandes de sauvegarde', 'stage1.html#projet-rotation-des-bandes-de-sauvegarde'],
         ['Support technique', 'stage1.html#projet-support-technique-vpn-et-double-authentification'],
         ['Inventaire du parc', 'stage1.html#projet-inventaire-du-parc-dans-simply-desk'],
-        ['Vidéosurveillance d’un centre de tri', 'stage2.html#projet-etude-du-reseau-de-videosurveillance-d-un-centre-de-tri']
+        ['Câblage et alimentation de caméras', 'stage2.html#projet-cablage-et-alimentation-des-cameras'],
+        ['Segmentation et sécurité du réseau', 'stage2.html#projet-segmentation-et-securite-du-reseau'],
+        ['Stockage des images', 'stage2.html#projet-stockage-des-images-et-protection-des-donnees'],
+        ['Maquette et tests d’accès', 'stage2.html#projet-maquette-packet-tracer-et-tests-d-acces']
       ]]
     ]],
     ['Épreuve E6', 'e6.html', [
