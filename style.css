@@ -1127,6 +1127,7 @@ main .partie-titre p{margin:0;color:var(--muted);font-size:.95rem;text-align:lef
 
 table.comparatif{min-width:640px;font-size:.88rem}
 table.comparatif th,table.comparatif td{padding:.7rem .9rem}
+@media (max-width:700px){.detail-corps table.comparatif th,.detail-corps table.comparatif td{padding:.6rem .5rem}}
 table.comparatif td:first-child{white-space:normal;font-family:inherit;font-size:inherit}
 table.comparatif td.montant,table.comparatif th.montant{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 
