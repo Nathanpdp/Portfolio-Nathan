@@ -23,8 +23,8 @@ function idsProjets(doc) {
 var ONGLETS = [
   [['Épreuve E5', 'E5', [['projet-portfolio.html', 'Portfolio'], ['projet-audit.html', 'Étude critique'], ['projet-nathphone.html', 'NathPhone'], ['projet-acl.html', 'ACL IPv4'], ['projet-stadium.html', 'Réseau VLAN']]],
    ['Épreuve E6', 'E6', [['projet-lumivia.html', 'Lumivia'], ['projet-infrastructure.html', 'StadiumCompany']]]],
-  [[null, null, [['stage2.html', 'Stage 2e année'], ['stage1.html', 'Stage 1re année']]]],
-  [[null, null, [['stage-terminale.html', 'Terminale'], ['stage-premiere-2.html', 'Première-2'], ['stage-premiere-1.html', 'Première-1'], ['stage-seconde-2.html', 'Seconde-2'], ['stage-seconde-1.html', 'Seconde-1']]]]
+  [['Stages de BTS', 'BTS', [['stage2.html', '2e année'], ['stage1.html', '1re année']]],
+   ['Stages du lycée', 'Lycée', [['stage-terminale.html', 'Terminale'], ['stage-premiere-2.html', 'Première-2'], ['stage-premiere-1.html', 'Première-1'], ['stage-seconde-2.html', 'Seconde-2'], ['stage-seconde-1.html', 'Seconde-1']]]]
 ];
 function ongletsPage() {
   var wrap = document.querySelector('header.site .subbar .wrap');

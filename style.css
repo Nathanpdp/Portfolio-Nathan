@@ -1267,6 +1267,9 @@ table.risques td:last-child,table.risques th:last-child{text-align:center;white-
 
 /* Réalisations en milieu professionnel : liste compacte, une ligne par réalisation */
 .projets.projets-pro{display:grid;grid-template-columns:1fr;gap:.75rem}
+.pro-titre{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .8rem;margin:1.6rem 0 .9rem;font-size:1.3rem}
+.projets-pro+.pro-titre{margin-top:2.8rem;padding-top:1.8rem;border-top:1px solid var(--line-strong)}
+.pro-titre span{font-size:.9rem;font-weight:500;color:var(--muted)}
 .projets-pro>.projet{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:2rem;row-gap:.35rem;align-items:center;padding:1.1rem 1.4rem}
 .projets-pro>.projet>*{grid-column:1;margin:0}
 .projets-pro .projet h3{grid-row:1;font-size:1.05rem;margin:0}
@@ -1998,6 +2001,16 @@ dialog.fiche.fiche-detail{width:min(900px,calc(100% - 2rem))}
 .visionneuse[popover]{margin:0;padding:0;border:0;width:auto;height:auto;max-width:none;max-height:none;overflow:hidden;color:inherit}
 
 /* sous-barre des projets : pastilles E5 en jaune et E6 en vert, comme dans le reste du site */
+/* Barre des stages (BTS et lycée) sur écran étroit : « Tous les stages » et BTS sur une ligne, lycée dessous */
+@media (max-width:1000px){
+  .onglets-groupe[data-titre="Stages du lycée"]{border-left:0!important;padding-left:0!important}
+  header.site .subbar .wrap:has([data-titre="Stages du lycée"]){justify-content:flex-start;gap:.1rem .9rem}
+  .subbar .onglets:has([data-titre="Stages du lycée"]){display:contents}
+  .subbar .onglets-groupe[data-titre="Stages du lycée"]{flex-basis:100%}
+}
+@media (max-width:600px){
+  .subbar .onglets-groupe[data-titre^="Stages"] a{padding:.2rem .4rem;font-size:.8rem}
+}
 .onglets-groupe[data-titre="Épreuve E5"] .onglets-titre{background:var(--l-e5);color:var(--l-ink-e5);font-weight:800}
 .onglets-groupe[data-titre="Épreuve E6"] .onglets-titre{background:var(--l-e6);color:var(--l-ink-e5);font-weight:800}
 
