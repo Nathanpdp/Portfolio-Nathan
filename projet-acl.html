@@ -6,6 +6,18 @@
 <meta name="color-scheme" content="light dark">
 <title>Filtrage par ACL IPv4 – Nathan Pondepeyre</title>
 <meta name="description" content="Épreuve E5 – Filtrage du trafic entre réseaux avec des ACL IPv4 standards, nommées et étendues sur des routeurs Cisco reliés en OSPF">
+<link rel="canonical" href="https://nathan-pondepeyre.vercel.app/projet-acl.html">
+<meta property="og:site_name" content="Nathan Pondepeyre">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Filtrage par ACL IPv4 – Nathan Pondepeyre">
+<meta property="og:description" content="Épreuve E5 – Filtrage du trafic entre réseaux avec des ACL IPv4 standards, nommées et étendues sur des routeurs Cisco reliés en OSPF">
+<meta property="og:url" content="https://nathan-pondepeyre.vercel.app/projet-acl.html">
+<meta property="og:image" content="https://nathan-pondepeyre.vercel.app/images/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Accueil du portfolio de Nathan Pondepeyre, étudiant en BTS SIO option SISR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="images/favicon-np.svg">
@@ -56,7 +68,7 @@ Neighbor ID     State     Address     Interface
 
 <li class="etape"><div class="etape-corps">
 <div><h3>ACL standards, numérotée et nommée</h3>
-<p>Une ACL standard ne lit que la source : je l’ai placée au plus près de la destination. Le <code>deny any</code> explicite permet de compter les refus.</p>
+<p>Une ACL standard ne lit que la source : je l’ai placée au plus près de la destination. Le <code>deny any</code> explicite permet de compter les refus.</p>
 <ul class="tags"><li>ACL standard</li><li>Placement</li></ul></div>
 <figure class="figure"><p class="console-titre">R3 · access-list 1</p><pre class="console">Standard IP access list 1
  10 permit 192.168.11.0 0.0.0.255 <span class="ok">(14 matches)</span>
@@ -76,7 +88,7 @@ Neighbor ID     State     Address     Interface
 
 <li class="etape"><div class="etape-corps">
 <div><h3>Accès web contrôlé</h3>
-<p>Le LAN 22 ne peut que naviguer et pinguer ; seules les réponses reviennent, grâce à <code>established</code>. Limite : ce mot-clé ne remplace pas un vrai pare-feu.</p>
+<p>Le LAN 22 ne peut que naviguer et pinguer ; seules les réponses reviennent, grâce à <code>established</code>. Limite : ce mot-clé ne remplace pas un vrai pare-feu.</p>
 <ul class="tags"><li>HTTP et HTTPS</li><li>established</li></ul></div>
 <figure class="figure"><p class="console-titre">R3 · WEB_RETOUR</p><pre class="console">Extended IP access list WEB_RETOUR
  10 permit tcp any 192.168.22.0 0.0.0.255 established <span class="ok">(3 matches)</span>
@@ -92,7 +104,7 @@ Neighbor ID     State     Address     Interface
 </section>
 
 <section><h2>Compétences mobilisées</h2>
-<p class="comp-score"><span><strong>2</strong>compétences sur 6 du bloc 1 du référentiel BTS SIO</span><span class="comp-jauge" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i></span><button class="lien-rapport lien-zoom comp-tableau" type="button" data-zoom="images/tableau-de-synthese-hd.png" data-zoom-titre="Tableau de synthèse des réalisations professionnelles">Voir le tableau de synthèse</button></p>
+<p class="comp-score"><span><strong>2</strong>compétences sur 6 du bloc 1 du référentiel BTS SIO</span><span class="comp-jauge" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i></span><button class="lien-rapport lien-zoom comp-tableau" type="button" data-zoom="images/tableau-de-synthese-hd.webp" data-zoom-titre="Tableau de synthèse des réalisations professionnelles">Voir le tableau de synthèse</button></p>
 <ul class="competences">
 <li class="oui"><span class="comp-num">B1.1</span><span class="comp-titre">Gérer le patrimoine informatique</span><span class="comp-via">Règles d’accès entre les réseaux, accès d’administration réservé au SSH avec un compte local</span></li>
 <li class="oui"><span class="comp-num">B1.5</span><span class="comp-titre">Mettre à disposition des utilisateurs un service informatique</span><span class="comp-via">Mise en service des ACL et vérification par des tests et par les compteurs</span></li>
@@ -103,7 +115,7 @@ Neighbor ID     State     Address     Interface
 <div class="docs-projet"><a class="lien-rapport" href="documents/E5-E6/4-TP%20ACL%20IPV4.pdf">Cahier des charges</a></div>
 </section>
 </div></main>
-<footer class="site"><div class="wrap">© 2026 Nathan Pondepeyre – Portfolio BTS SIO option SISR – <a href="mentions-legales.html">Mentions légales</a></div></footer>
+<footer class="site"><div class="wrap">© 2026–2027 Nathan Pondepeyre – Portfolio BTS SIO option SISR – <a href="mentions-legales.html">Mentions légales</a></div></footer>
 <script src="script.js"></script>
 </body>
 </html>

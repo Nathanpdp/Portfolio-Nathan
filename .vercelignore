@@ -6,8 +6,6 @@ DESIGN.md
 PRODUCT.md
 Lancer le site.bat
 .vercelignore
-# étape intermédiaire (xlsx -> PDF -> PNG), liée nulle part sur le site
-documents/tableau-de-synthese.pdf
 .gitignore
 # outil de vérification des liens (lancé avant chaque envoi)
 /outils

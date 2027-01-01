@@ -6,6 +6,18 @@
 <meta name="color-scheme" content="light dark">
 <title>Modernisation du SI de Lumivia – Nathan Pondepeyre</title>
 <meta name="description" content="Épreuve E6 – Modernisation du système d’information de Lumivia : étude, proposition et mise en œuvre d’un domaine Windows Server (AD DS, DNS, DHCP)">
+<link rel="canonical" href="https://nathan-pondepeyre.vercel.app/projet-lumivia.html">
+<meta property="og:site_name" content="Nathan Pondepeyre">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Modernisation du SI de Lumivia – Nathan Pondepeyre">
+<meta property="og:description" content="Épreuve E6 – Modernisation du système d’information de Lumivia : étude, proposition et mise en œuvre d’un domaine Windows Server (AD DS, DNS, DHCP)">
+<meta property="og:url" content="https://nathan-pondepeyre.vercel.app/projet-lumivia.html">
+<meta property="og:image" content="https://nathan-pondepeyre.vercel.app/images/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Accueil du portfolio de Nathan Pondepeyre, étudiant en BTS SIO option SISR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="images/favicon-np.svg">
@@ -27,7 +39,7 @@
 <div class="page-title sans-trait">
 <p class="projet-kicker">Épreuve E6 · Réalisation 1 · Atelier 1</p>
 <h1>Modernisation du système d’information de Lumivia</h1>
-<p>Une petite société audiovisuelle travaille encore sous Windows XP, sans serveur ni Wi-Fi. En groupe, nous avons conçu sa nouvelle infrastructure ; seul, j’ai mis en service le domaine Windows Server.</p>
+<p>Une petite société audiovisuelle travaille encore sous Windows XP, sans serveur ni Wi-Fi. En groupe, nous avons conçu sa nouvelle infrastructure ; seul, j’ai mis en service le domaine Windows Server.</p>
 </div>
 
 <dl class="projet-fiche">
@@ -41,8 +53,8 @@
 <div class="etape-corps">
 <div>
 <ul class="liste">
-<li>Un VLAN par service : <b>10</b> Administratif, <b>20</b> Audiovisuel, <b>30</b> Paie</li>
-<li>Trois groupes Active Directory avec leurs droits : Secrétaire, Monteur de film, Salarié</li>
+<li>Un VLAN par service : <b>10</b> Administratif, <b>20</b> Audiovisuel, <b>30</b> Paie</li>
+<li>Trois groupes Active Directory avec leurs droits : Secrétaire, Monteur de film, Salarié</li>
 <li>Switch Gigabit, routeur pare-feu, Wi-Fi WPA2/WPA3, serveur de fichiers et VPN NordLayer pour l’accès à distance</li>
 <li>Postes choisis après comparatif, budget total estimé à <strong>9&nbsp;439&nbsp;€</strong></li>
 </ul>
@@ -69,12 +81,12 @@
 <div><h3>Client joint au domaine</h3>
 <p>Réseau virtuel dédié, ping validé, puis jonction du client à Iris.net et ouverture de session avec un compte du domaine.</p>
 <ul class="tags"><li>Jonction au domaine</li></ul></div>
-<figure class="figure"><button class="capture" type="button" data-zoom="images/projets/lumivia2-06.png" data-zoom-titre="Session ouverte avec un compte du domaine"><img src="images/projets/lumivia2-06.png" width="1018" height="766" alt="Menu Démarrer de Windows 10 indiquant l’utilisateur IRIS\User connecté" loading="lazy"></button><figcaption>Session ouverte sur le domaine</figcaption></figure>
+<figure class="figure"><button class="capture" type="button" data-zoom="images/projets/lumivia2-06.webp" data-zoom-titre="Session ouverte avec un compte du domaine"><img src="images/projets/lumivia2-06.webp" width="1018" height="766" alt="Menu Démarrer de Windows 10 indiquant l’utilisateur IRIS\User connecté" loading="lazy"></button><figcaption>Session ouverte sur le domaine</figcaption></figure>
 </div></li>
 
 <li class="etape"><div class="etape-corps">
 <div><h3>DHCP</h3>
-<p>Étendue de 192.168.62.5 à 192.168.62.10 : le client en adressage automatique reçoit <strong>192.168.62.5</strong>.</p>
+<p>Étendue de 192.168.62.5 à 192.168.62.10 : le client en adressage automatique reçoit <strong>192.168.62.5</strong>.</p>
 <ul class="tags"><li>DHCP</li></ul></div>
 <figure class="figure"><button class="capture" type="button" data-zoom="images/projets/lumivia2-09.png" data-zoom-titre="Le client reçoit 192.168.62.5"><img src="images/projets/lumivia2-09.png" width="1016" height="776" alt="Résultat ipconfig : adresse IPv4 192.168.62.5, suffixe DNS Iris.net" loading="lazy"></button><figcaption>Le client reçoit 192.168.62.5</figcaption></figure>
 </div></li>
@@ -108,11 +120,11 @@
 <ul class="competences">
 <li class="oui"><span class="comp-num">B2.1</span><span class="comp-titre">Concevoir une solution d’infrastructure réseau</span><span class="comp-via">Analyse des besoins, comparatifs, VLAN, groupes AD, schéma réseau et budget</span></li>
 <li class="oui"><span class="comp-num">B2.2</span><span class="comp-titre">Installer, tester et déployer une solution d’infrastructure réseau</span><span class="comp-via">Domaine Iris.net avec AD DS, DNS et DHCP, jonction du client et tests</span></li>
-<li class="non"><span class="comp-num">B2.3</span><span class="comp-titre">Exploiter, dépanner et superviser une solution d’infrastructure réseau</span><span class="comp-via">Mobilisable lors de l’épreuve pratique : ajout d’un service, résolution d’incident ou évolution de la maquette</span></li>
+<li class="non"><span class="comp-num">B2.3</span><span class="comp-titre">Exploiter, dépanner et superviser une solution d’infrastructure réseau</span><span class="comp-via">Mobilisable lors de l’épreuve pratique : ajout d’un service, résolution d’incident ou évolution de la maquette</span></li>
 </ul>
 <h3 class="comp-bloc">Épreuve E5 · bloc 1</h3>
-<p class="comp-bloc-intro">Les deux parties de l’atelier comptent aussi pour l’E5 : voir les lignes « Audit d’infrastructure informatique » et « Environnement virtualisé » du tableau de synthèse.</p>
-<p class="comp-score"><span><strong>2</strong>compétences sur 6 du bloc 1 du référentiel BTS SIO</span><span class="comp-jauge" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i></span><button class="lien-rapport lien-zoom comp-tableau" type="button" data-zoom="images/tableau-de-synthese-hd.png" data-zoom-titre="Tableau de synthèse des réalisations professionnelles">Voir le tableau de synthèse</button></p>
+<p class="comp-bloc-intro">Les deux parties de l’atelier comptent aussi pour l’E5 : voir les lignes « Audit d’infrastructure informatique » et « Environnement virtualisé » du tableau de synthèse.</p>
+<p class="comp-score"><span><strong>2</strong>compétences sur 6 du bloc 1 du référentiel BTS SIO</span><span class="comp-jauge" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i></span><button class="lien-rapport lien-zoom comp-tableau" type="button" data-zoom="images/tableau-de-synthese-hd.webp" data-zoom-titre="Tableau de synthèse des réalisations professionnelles">Voir le tableau de synthèse</button></p>
 <ul class="competences">
 <li class="oui"><span class="comp-num">B1.1</span><span class="comp-titre">Gérer le patrimoine informatique</span><span class="comp-via">État des lieux du parc existant (partie 1), puis comptes du domaine Iris.net (partie 2)</span></li>
 <li class="oui"><span class="comp-num">B1.5</span><span class="comp-titre">Mettre à disposition des utilisateurs un service informatique</span><span class="comp-via">Déploiement du domaine, du DNS et du DHCP, testé avec un client joint au domaine</span></li>
@@ -120,14 +132,14 @@
 </section>
 
 <section><h2>Bilan</h2>
-<p class="bilan">Je suis passé de la proposition à la mise en œuvre : domaine, comptes, poste client joint et distribution automatique des adresses.</p>
+<p class="bilan">Je suis passé de la proposition à la mise en œuvre : domaine, comptes, poste client joint et distribution automatique des adresses.</p>
 </section>
 
 <section><h2>Sujet de l’atelier</h2>
 <div class="docs-projet"><a class="lien-rapport" href="documents/E5-E6/Contexte%20Atelier1.pdf">Contexte de l’atelier</a><a class="lien-rapport" href="documents/E5-E6/Atelier1-IRIS.pdf">Cahier des charges</a></div>
 </section>
 </div></main>
-<footer class="site"><div class="wrap">© 2026 Nathan Pondepeyre – Portfolio BTS SIO option SISR – <a href="mentions-legales.html">Mentions légales</a></div></footer>
+<footer class="site"><div class="wrap">© 2026–2027 Nathan Pondepeyre – Portfolio BTS SIO option SISR – <a href="mentions-legales.html">Mentions légales</a></div></footer>
 <script src="script.js"></script>
 </body>
 </html>

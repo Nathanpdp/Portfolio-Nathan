@@ -6,6 +6,18 @@
 <meta name="color-scheme" content="light dark">
 <title>Étude critique de SNCF Connect – Nathan Pondepeyre</title>
 <meta name="description" content="Épreuve E5 – Audit ergonomique, technique, sécurité et RGPD du site SNCF Connect, avec Lighthouse, Wappalyzer et Nmap">
+<link rel="canonical" href="https://nathan-pondepeyre.vercel.app/projet-audit.html">
+<meta property="og:site_name" content="Nathan Pondepeyre">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Étude critique de SNCF Connect – Nathan Pondepeyre">
+<meta property="og:description" content="Épreuve E5 – Audit ergonomique, technique, sécurité et RGPD du site SNCF Connect, avec Lighthouse, Wappalyzer et Nmap">
+<meta property="og:url" content="https://nathan-pondepeyre.vercel.app/projet-audit.html">
+<meta property="og:image" content="https://nathan-pondepeyre.vercel.app/images/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Accueil du portfolio de Nathan Pondepeyre, étudiant en BTS SIO option SISR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="images/favicon-np.svg">
@@ -27,7 +39,7 @@
 <div class="page-title sans-trait">
 <p class="projet-kicker">Épreuve E5 · Atelier 4</p>
 <h1>Étude critique du site SNCF Connect</h1>
-<p>En consultant junior, j’ai audité SNCF Connect : ergonomie, performances, sécurité visible de l’extérieur et RGPD. Mes tests externes sont restés limités et non authentifiés, sans tentative d’exploitation. Chaque constat repose sur une mesure et mène à une recommandation.</p>
+<p>En consultant junior, j’ai audité SNCF Connect : ergonomie, performances, sécurité visible de l’extérieur et RGPD. Mes tests externes sont restés limités et non authentifiés, sans tentative d’exploitation. Chaque constat repose sur une mesure et mène à une recommandation.</p>
 </div>
 
 <div class="capture-hero">
@@ -52,7 +64,7 @@
 <tr><td>Performance</td><td class="montant"><span class="score score-moyen">84</span></td><td class="montant"><span class="score score-moyen">61</span></td></tr>
 <tr><td>Accessibilité</td><td class="montant"><span class="score score-bon">96</span></td><td class="montant"><span class="score score-bon">100</span></td></tr>
 <tr><td>Décalage de mise en page (CLS)</td><td class="montant"><span class="score score-mauvais">0,293</span></td><td class="montant"><span class="score score-bon">0</span></td></tr>
-<tr><td>Temps de blocage total</td><td class="montant"><span class="score score-bon">50 ms</span></td><td class="montant"><span class="score score-mauvais">1 470 ms</span></td></tr>
+<tr><td>Temps de blocage total</td><td class="montant"><span class="score score-bon">50 ms</span></td><td class="montant"><span class="score score-mauvais">1 470 ms</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -62,16 +74,16 @@
 
 <li class="etape"><div class="etape-corps">
 <div><h3>Sécurité vue de l’extérieur</h3>
-<p>Les autres outils observent le site comme un simple visiteur ; Nmap, lui, sonde activement le serveur. Mon scan des 100 ports les plus courants, avec détection des services, n’a trouvé que 4 ports web tenus par Cloudflare : aucun service d’administration exposé. En revanche, la CSP est minimale et il manque Referrer-Policy et Permissions-Policy. <a class="renvoi-annexe" href="#annexe-3">Voir annexes 3 et 4</a></p>
+<p>Les autres outils observent le site comme un simple visiteur ; Nmap, lui, sonde activement le serveur. Mon scan des 100 ports les plus courants, avec détection des services, n’a trouvé que 4 ports web tenus par Cloudflare : aucun service d’administration exposé. En revanche, la CSP est minimale et il manque Referrer-Policy et Permissions-Policy. <a class="renvoi-annexe" href="#annexe-3">Voir annexes 3 et 4</a></p>
 <ul class="tags"><li>Nmap</li><li>En-têtes HTTP</li></ul></div>
 <figure class="figure"><button class="capture" type="button" data-zoom="images/projets/audit-nmap.png" data-zoom-titre="Résultat du scan Nmap"><img src="images/projets/audit-nmap.png" width="1109" height="622" alt="Terminal PowerShell affichant le résultat de Nmap : ports 80, 443, 8080 et 8443 ouverts avec le service Cloudflare http proxy, 96 ports filtrés" loading="lazy"></button><figcaption>Seuls des ports web derrière Cloudflare répondent</figcaption></figure>
 </div></li>
 
 <li class="etape"><div class="etape-corps">
 <div><h3>Conformité RGPD</h3>
-<p>« Refuser tout » n’apparaît qu’au second niveau de la fenêtre de cookies, et des identifiants sont posés avant tout choix : un écart avec les règles de la CNIL.</p>
+<p>« Refuser tout » n’apparaît qu’au second niveau de la fenêtre de cookies, et des identifiants sont posés avant tout choix : un écart avec les règles de la CNIL.</p>
 <ul class="tags"><li>RGPD</li><li>Cookies</li></ul></div>
-<figure class="figure"><button class="capture" type="button" data-zoom="images/projets/audit-cookies-parametres.jpg" data-zoom-titre="Second niveau de la gestion du consentement"><img src="images/projets/audit-cookies-parametres.jpg" width="800" height="600" alt="Gestion du consentement de SNCF Connect : finalités Statistique, Publicitaires, Personnalisation et Requis avec des boutons Refuser et Accepter, et les boutons Refuser tout, Accepter tout et Enregistrer" loading="lazy"></button><figcaption>Le second niveau, où « Refuser tout » apparaît enfin</figcaption></figure>
+<figure class="figure"><button class="capture" type="button" data-zoom="images/projets/audit-cookies-parametres.jpg" data-zoom-titre="Second niveau de la gestion du consentement"><img src="images/projets/audit-cookies-parametres.jpg" width="800" height="600" alt="Gestion du consentement de SNCF Connect : finalités Statistique, Publicitaires, Personnalisation et Requis avec des boutons Refuser et Accepter, et les boutons Refuser tout, Accepter tout et Enregistrer" loading="lazy"></button><figcaption>Le second niveau, où « Refuser tout » apparaît enfin</figcaption></figure>
 </div></li>
 
 </ol>
@@ -82,22 +94,22 @@
 <table class="comparatif risques">
 <thead><tr><th scope="col">Constat</th><th scope="col">Recommandation</th><th scope="col">Niveau</th></tr></thead>
 <tbody>
-<tr class="risque-haut"><td>Refus de cookies moins visible que l’acceptation</td><td>« Refuser tout » dès le premier niveau</td><td><span class="niveau">Élevé</span></td></tr>
-<tr class="risque-haut"><td>Mobile : 20,4 s avant interactivité</td><td>Alléger le JavaScript, différer la publicité</td><td><span class="niveau">Élevé</span></td></tr>
+<tr class="risque-haut"><td>Refus de cookies moins visible que l’acceptation</td><td>« Refuser tout » dès le premier niveau</td><td><span class="niveau">Élevé</span></td></tr>
+<tr class="risque-haut"><td>Mobile : 20,4 s avant interactivité</td><td>Alléger le JavaScript, différer la publicité</td><td><span class="niveau">Élevé</span></td></tr>
 <tr class="risque-moyen"><td>CLS de 0,293 sur ordinateur</td><td>Déclarer la taille des images</td><td><span class="niveau">Moyen</span></td></tr>
 <tr class="risque-moyen"><td>CSP limitée, 30 cookies tiers</td><td>CSP stricte et en-têtes manquants</td><td><span class="niveau">Moyen</span></td></tr>
-<tr class="risque-faible"><td>Ports exposés : web uniquement</td><td>Aucune action</td><td><span class="niveau">Faible</span></td></tr>
+<tr class="risque-faible"><td>Ports exposés : web uniquement</td><td>Aucune action</td><td><span class="niveau">Faible</span></td></tr>
 </tbody>
 </table>
 </div>
 </section>
 
 <section><h2>Conclusion</h2>
-<p class="bilan">Un site solide et peu exposé, dont les faiblesses viennent du mobile, des services tiers et du recueil du consentement. J’ai indiqué les limites de mes outils : le site bloque les requêtes automatiques et Nmap ne voit que Cloudflare.</p>
+<p class="bilan">Un site solide et peu exposé, dont les faiblesses viennent du mobile, des services tiers et du recueil du consentement. J’ai indiqué les limites de mes outils : le site bloque les requêtes automatiques et Nmap ne voit que Cloudflare.</p>
 </section>
 
 <section><h2>Compétences mobilisées</h2>
-<p class="comp-score"><span><strong>1</strong>compétence sur 6 du bloc 1 du référentiel BTS SIO</span><span class="comp-jauge" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><i></i><i></i></span><button class="lien-rapport lien-zoom comp-tableau" type="button" data-zoom="images/tableau-de-synthese-hd.png" data-zoom-titre="Tableau de synthèse des réalisations professionnelles">Voir le tableau de synthèse</button></p>
+<p class="comp-score"><span><strong>1</strong>compétence sur 6 du bloc 1 du référentiel BTS SIO</span><span class="comp-jauge" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><i></i><i></i></span><button class="lien-rapport lien-zoom comp-tableau" type="button" data-zoom="images/tableau-de-synthese-hd.webp" data-zoom-titre="Tableau de synthèse des réalisations professionnelles">Voir le tableau de synthèse</button></p>
 <ul class="competences">
 <li class="oui"><span class="comp-num">B1.3</span><span class="comp-titre">Développer la présence en ligne de l’organisation</span><span class="comp-via">Analyse de l’image et de la visibilité d’un site (ergonomie, accessibilité, SEO), au regard du cadre juridique (RGPD, règles de la CNIL)</span></li>
 </ul>
@@ -112,7 +124,7 @@
 <div class="docs-projet"><a class="lien-rapport" href="documents/E5-E6/Cahier_des_charges_Atelier_4_Audit_site_web.pdf">Cahier des charges</a><a class="lien-rapport" href="documents/E5-E6/Guide_Etudiant_Atelier_4_Audit_Site_Web.pdf">Guide de l’atelier</a></div>
 </section>
 </div></main>
-<footer class="site"><div class="wrap">© 2026 Nathan Pondepeyre – Portfolio BTS SIO option SISR – <a href="mentions-legales.html">Mentions légales</a></div></footer>
+<footer class="site"><div class="wrap">© 2026–2027 Nathan Pondepeyre – Portfolio BTS SIO option SISR – <a href="mentions-legales.html">Mentions légales</a></div></footer>
 <script src="script.js"></script>
 </body>
 </html>

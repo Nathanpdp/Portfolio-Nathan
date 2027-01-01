@@ -48,6 +48,12 @@ for f, s in {**pages, 'script.js': js}.items():
 # fichiers appelés par le CSS (polices, images)
 for m in re.findall(r'url\(\s*["\']?([^"\')]+)', css):
     if not m.startswith(('data:', 'http', '#')): verifier('style.css', m)
+# chaque page doit être dans le plan du site de Google et dans script.js (plan du pied de page, onglets)
+carte = open('sitemap.xml', encoding='utf-8').read()
+for f in pages:
+    if f == '404.html' or f.startswith('google'): continue
+    if ('vercel.app/' + ('' if f == 'index.html' else f) + '</loc>') not in carte: bad.add(('sitemap.xml', f + ' (page oubliée)'))
+    if f != 'mentions-legales.html' and ("'" + f) not in js: bad.add(('script.js', f + ' (page oubliée : ONGLETS ou plan du site)'))
 for b in sorted(bad): print('CASSÉ', *b)
 print('Aucun problème.' if not bad else f'{len(bad)} problème(s).')
 sys.exit(1 if bad else 0)

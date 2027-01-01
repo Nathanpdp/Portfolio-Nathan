@@ -33,7 +33,6 @@
   --accent2-soft:rgba(79,70,229,.1);
   --glow1:rgba(37,99,235,.08);
   --glow2:rgba(79,70,229,.06);
-  --header-bg:#f7f8fa;
   --barre:rgba(255,255,255,.88);
   --barre-ombre:0 4px 20px -6px rgba(15,23,42,.08);
   --node:37,99,235;
@@ -77,7 +76,6 @@
     --accent2-soft:rgba(99,102,241,.14);
     --glow1:rgba(59,130,246,.14);
     --glow2:rgba(99,102,241,.10);
-    --header-bg:#070a11;
     --barre:rgba(15,20,32,.82);
     --barre-ombre:0 4px 20px -6px rgba(0,0,0,.5);
     --node:96,165,250;
@@ -115,7 +113,6 @@
   --accent2-soft:rgba(99,102,241,.14);
   --glow1:rgba(59,130,246,.14);
   --glow2:rgba(99,102,241,.10);
-  --header-bg:#070a11;
   --barre:rgba(15,20,32,.82);
   --barre-ombre:0 4px 20px -6px rgba(0,0,0,.5);
   --node:96,165,250;
@@ -288,10 +285,10 @@ main section>h2::after,main .about>div>h2::after{content:"";flex:1;height:3px;bo
   transition:opacity .2s ease,transform .25s cubic-bezier(.16,1,.3,1),visibility 0s linear .25s;
 }
 .btn-menu-list::before{content:"";position:absolute;left:0;right:0;top:-.8rem;height:.8rem}
-.btn-menu:hover .btn-menu-list,.btn-menu:focus-within .btn-menu-list,.btn-menu.open .btn-menu-list{
+.btn-menu:not(.ferme):is(:hover,:focus-within,.open) .btn-menu-list{
   opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .25s cubic-bezier(.16,1,.3,1),visibility 0s;
 }
-.btn-menu:hover .chevron,.btn-menu:focus-within .chevron,.btn-menu.open .chevron{transform:rotate(180deg)}
+.btn-menu:not(.ferme):is(:hover,:focus-within,.open) .chevron{transform:rotate(180deg)}
 .btn-menu-list>a{
   display:flex;align-items:center;gap:.8rem;padding:.55rem .8rem .55rem .55rem;border-radius:6px;
   color:var(--ink);text-decoration:none;text-align:left;
@@ -428,7 +425,7 @@ a.projet:hover h3,a.projet:hover h2{color:var(--accent-text)}
 .i-service{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='2'/%3E%3Cpath d='M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3'/%3E%3C/svg%3E")}
 .i-duree{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E")}
 
-.entreprise-desc{margin:1.4rem 0 0;color:var(--muted);max-width:none}
+.entreprise-desc{margin:1.4rem 0 0;color:var(--muted);max-width:66ch}
 
 @media (max-width:860px){
   .entreprise{grid-template-columns:1fr}
@@ -591,7 +588,6 @@ header.site>.wrap{position:relative;z-index:2}
 /* Bouton « descendre » en bas du bandeau d'accueil → À propos de moi */
 #a-propos{scroll-margin-top:7.5rem}
 
-@keyframes rebond{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 
 /* =====================================================================
    Page Entreprise : cartes de stage (BTS et lycée) et blocs « En résumé »
@@ -742,7 +738,7 @@ main .stage-carte p,main .stage-carte .meta,main .resume-bloc li{text-align:left
 }
 .resume-col p{color:var(--muted);margin:0 0 .9rem}
 .resume-col p:last-child{margin-bottom:0}
-.bilan{color:var(--muted);line-height:1.45}
+.bilan{color:var(--muted);line-height:1.5;max-width:66ch}
 main section > .lien-rapport{margin-top:.4rem}
 .stages-lycee .stage-carte .stage-pied .lien{margin-left:auto}
 /* Sous-barre avec beaucoup d'onglets (stages du lycée) : passage à la ligne */
@@ -761,7 +757,6 @@ main section > .lien-rapport{margin-top:.4rem}
 .d-sys{--d:var(--d-sys)}
 .d-cyber{--d:var(--d-cyber)}
 .d-elec{--d:var(--d-elec)}
-.d-encours{--d:var(--accent)}
 
 /* --- Parcours : badges du Bac Pro (mention, P-Tech) --- */
 .parcours-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
@@ -784,7 +779,6 @@ main section > .lien-rapport{margin-top:.4rem}
   border:1px solid color-mix(in srgb,var(--d) 50%,transparent);background:color-mix(in srgb,var(--d) 12%,transparent);
 }
 .domaines li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--d);flex:none}
-.domaines li.d-encours::before{animation:pulse-point 1.8s ease-out infinite}
 
 /* --- Frise chronologique des stages --- */
 .frise{
@@ -827,12 +821,6 @@ main section > .lien-rapport{margin-top:.4rem}
 .frise-ent{font-size:.8rem;color:var(--muted);line-height:1.3}
 .frise-liste a:hover .frise-point,.frise-liste a:focus-visible .frise-point{transform:scale(1.35);background:var(--d)}
 .frise-liste a:hover .frise-nom{color:var(--accent-text)}
-.frise-liste .en-cours .frise-point{background:var(--d);animation:pulse-point 1.8s ease-out infinite}
-.frise-liste .en-cours .frise-ent{color:var(--accent-text);font-weight:600}
-@keyframes pulse-point{
-  0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--d) 55%,transparent)}
-  100%{box-shadow:0 0 0 10px transparent}
-}
 .frise-legende{
   display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.2rem;list-style:none;
   margin:1.3rem 0 0;padding:1rem 0 0;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);
@@ -984,7 +972,7 @@ html.visionneuse-ouverte{overflow:hidden}
 .certif:hover .certif-badge{transform:rotate(-4deg) scale(1.04)}
 .certif-corps{min-width:0}
 main .certif-corps p{text-align:left;hyphens:manual;-webkit-hyphens:manual}
-.certif-org{margin:0 0 .2rem;font:500 .74rem "Point median","Overpass",sans-serif}
+.certif-org{margin:0 0 .2rem;font:500 .8rem "Point median","Overpass",sans-serif}
 .certif h3{margin:0 0 .25rem;font-size:1.15rem}
 .certif-date{margin:0 0 .6rem;font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .certif-desc{margin:0 0 .9rem;font-size:.9rem;color:var(--muted);line-height:1.5}
@@ -1111,6 +1099,7 @@ figure.figure figcaption{margin-top:.55rem;font-size:.8rem;color:var(--muted);te
 }
 .etape-corps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.6rem;align-items:start}
 .etape-corps.seul{grid-template-columns:1fr}
+.etape-corps.seul p,.texte-long{max-width:66ch}
 .etape h3{margin:.55rem 0 .7rem;font-size:1.2rem}
 main .etape p{color:var(--muted);text-align:left;hyphens:manual;-webkit-hyphens:manual}
 .etape ul.liste{margin:0 0 1rem;padding-left:1.1rem;color:var(--muted);line-height:1.45}
@@ -1179,8 +1168,10 @@ main .signaux li{text-align:left}
 
 /* ---------- Veille : chiffres sourcés, glossaire, analyse, pistes ---------- */
 .veille-section-chiffres .chiffres{margin-bottom:0}
-.chiffre-source{display:block;margin-top:.5rem;font:500 .66rem "Point median","Overpass",sans-serif;color:var(--accent2-text);opacity:.85}
+.chiffre-source{display:block;margin-top:.5rem;font:500 .78rem "Point median","Overpass",sans-serif;color:var(--accent2-text)}
 .analyse p{color:var(--muted)}
+/* largeur de lecture : environ 75 caractères par ligne, comme les introductions */
+.analyse,.veille-sujet>p,.veille-dispositif>p{max-width:75ch}
 .phrase-cle{margin:1.4rem 0;padding:1rem 1.4rem;border-left:4px solid var(--accent);border-radius:0 14px 14px 0;background:color-mix(in srgb,var(--accent) 10%,transparent);font:600 clamp(1.05rem,2vw,1.25rem)/1.5 "Point median","Overpass",sans-serif;color:var(--ink)}
 
 /* ---------- Grilles de cases : dernière ligne centrée ----------
@@ -1212,9 +1203,9 @@ main .signaux li{text-align:left}
 .console{max-width:100%}
 
 /* ---------- Niveaux de risque (étude critique) ---------- */
-:root{--r-haut:#c0262d;--r-moyen:#b35a00;--r-faible:#17803d}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--r-haut:#ff8b8b;--r-moyen:#ffb866;--r-faible:#6fe3a0}}
-:root[data-theme="dark"]{--r-haut:#ff8b8b;--r-moyen:#ffb866;--r-faible:#6fe3a0}
+:root{--r-haut:#c0262d;--r-moyen:#b35a00;--r-faible:#17803d;--r-teinte:4%} /* teinte légère en clair : le texte coloré reste au-dessus de 4,5:1 */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--r-haut:#ff8b8b;--r-moyen:#ffb866;--r-faible:#6fe3a0;--r-teinte:15%}}
+:root[data-theme="dark"]{--r-haut:#ff8b8b;--r-moyen:#ffb866;--r-faible:#6fe3a0;--r-teinte:15%}
 .chiffres strong small{font-size:.5em;letter-spacing:0;opacity:.85}
 table.risques tr.risque-haut{--r:var(--r-haut)}
 table.risques tr.risque-moyen{--r:var(--r-moyen)}
@@ -1230,7 +1221,7 @@ table.risques td:last-child,table.risques th:last-child{text-align:center;white-
 .table-scroll:has(table.risques)+p{margin-top:.75rem}
 
 /* ---------- Scores Lighthouse colorés ---------- */
-.score{display:inline-block;min-width:3.2em;padding:.18rem .6rem;border-radius:999px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;color:var(--r);background:color-mix(in srgb,var(--r) 15%,transparent);border:1px solid color-mix(in srgb,var(--r) 38%,transparent)}
+.score{display:inline-block;min-width:3.2em;padding:.18rem .6rem;border-radius:999px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;color:var(--r);background:color-mix(in srgb,var(--r) var(--r-teinte,15%),transparent);border:1px solid color-mix(in srgb,var(--r) 45%,transparent)}
 .score-bon{--r:var(--r-faible)}
 .score-moyen{--r:var(--r-moyen)}
 .score-mauvais{--r:var(--r-haut)}
@@ -1285,7 +1276,7 @@ table.risques td:last-child,table.risques th:last-child{text-align:center;white-
 
 /* ---------- Tableau de synthèse plus petit + explication des compétences ---------- */
 .synthese-section .synthese-doc{max-width:560px}
-.synthese-section .synthese-actions{max-width:560px;justify-content:center}
+.synthese-section .synthese-actions{max-width:920px;justify-content:center}
 .comp-explic{margin:2.6rem 0 0}
 /* Page E6 : le bloc B2 est une section à part, il garde l’écart habituel avant « Première année » */
 section.comp-explic{margin-bottom:6rem}
@@ -1315,11 +1306,12 @@ main .comp-liste li{text-align:left}
 
 /* ---------- Fenêtre de détail d'une mission (dialog.fiche) ---------- */
 html.fiche-ouverte{overflow:hidden}
-dialog.fiche{width:min(560px,calc(100% - 2rem));max-height:calc(100dvh - 3rem);padding:1.6rem 1.6rem 1.2rem;color:var(--ink);overflow:auto}
+dialog.fiche{width:min(560px,calc(100% - 2rem));max-height:calc(100dvh - 3rem);padding:1.6rem 1.6rem 0;color:var(--ink);overflow:auto}
 
 dialog.fiche[open]{animation:fiche-entree .22s cubic-bezier(.2,.8,.2,1)}
 @keyframes fiche-entree{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
-.fiche-fermer{position:absolute;top:1rem;right:1rem;display:grid;place-items:center;cursor:pointer}
+/* la croix et le pied restent en vue quand la mission est longue */
+.fiche-fermer{position:sticky;top:.9rem;z-index:3;float:right;margin:-.6rem -.6rem 0 0;display:grid;place-items:center;cursor:pointer}
 
 .fiche svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fiche-tete{display:flex;align-items:center;gap:.9rem;margin:0 2.2rem 1.1rem 0}
@@ -1335,7 +1327,7 @@ dialog.fiche[open]{animation:fiche-entree .22s cubic-bezier(.2,.8,.2,1)}
 .fiche-pratique li::before{content:"";position:absolute;left:0;top:.18rem;width:1rem;height:1rem;border-radius:50%;border:1.5px solid var(--accent2);background:radial-gradient(circle,var(--accent2) 0 2.5px,transparent 3px)}
 .fiche-tags{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
 .fiche-tags li{padding:.22rem .6rem;border:1px solid var(--line);font:500 .74rem "Point median","Overpass",sans-serif}
-.fiche-pied{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;padding-top:1rem}
+.fiche-pied{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;position:sticky;bottom:0;z-index:2;margin:0 -1.6rem;padding:.9rem 1.6rem 1rem;background:var(--card)}
 .fiche-nav{display:flex;align-items:center;gap:.6rem}
 .fiche-nav[hidden]{display:none}
 .fiche-nav button{display:grid;place-items:center;cursor:pointer}
@@ -1346,7 +1338,7 @@ dialog.fiche[open]{animation:fiche-entree .22s cubic-bezier(.2,.8,.2,1)}
 .fiche-lien svg{width:16px;height:16px}
 .fiche.fiche-charge .fiche-corps{opacity:.4;transition:opacity .15s}
 .fiche-resume{margin:0;font-size:.95rem;line-height:1.6;text-align:left}
-.fiche-note{margin:0 0 .3rem;font-size:.82rem;line-height:1.5;color:var(--muted);text-align:left}
+.fiche-note{margin:0 0 1rem;font-size:.82rem;line-height:1.5;color:var(--muted);text-align:left}
 
 /* Cartes cliquables : le texte « Voir le détail… » et l'espace vide de la ligne du bas
    laissent passer le clic vers le lien de la carte ; seuls les vrais boutons (PDF…) gardent le leur. */
@@ -1376,7 +1368,7 @@ main section[id]{scroll-margin-top:7rem}
   .sommaire p{margin:0 0 .6rem;font-size:.76rem;font-weight:700;color:var(--muted)}
   .sommaire ol{list-style:none;margin:0;padding:0}
   .sommaire li{border-bottom:1px solid var(--line)}
-  .sommaire a{display:block;position:relative;padding:.5rem 0 .5rem .9rem;font-size:.86rem;font-weight:600;line-height:1.3;color:var(--muted);text-decoration:none;transition:color .15s ease}
+  .sommaire a{display:block;position:relative;white-space:normal;padding:.5rem 0 .5rem .9rem;font-size:.86rem;font-weight:600;line-height:1.3;color:var(--muted);text-decoration:none;transition:color .15s ease}
   .sommaire a::before{content:"";position:absolute;left:0;top:.5rem;bottom:.5rem;width:3px;border-radius:2px;background:transparent;transition:background .15s ease}
   .sommaire a:hover{color:var(--ink)}
   .sommaire a[aria-current]{color:var(--ink);font-weight:800}
@@ -1517,6 +1509,8 @@ main section{scroll-margin-top:6rem}
 .panneau-uplink .oreille{margin-bottom:0}
 .panneau-uplink::after{display:none}
 .panneau-etiquette{align-self:center;display:flex;align-items:center;gap:.5rem;min-width:0;margin:.55rem .3rem .55rem .55rem;padding:.35rem .55rem;border-radius:3px;background:var(--etiquette);color:var(--etiquette-ink)}
+a.panneau-etiquette{text-decoration:none;transition:outline-color .15s ease}
+a.panneau-etiquette:hover,a.panneau-etiquette:focus-visible{outline:3px solid var(--c);outline-offset:1px}
 .panneau-etiquette b{flex:none;padding:.1rem .35rem;border-radius:3px;background:var(--etiquette-ink);color:var(--etiquette);font-size:.75rem;font-weight:800}
 .panneau-etiquette span{position:relative;min-width:0;padding-left:1rem;font-weight:800;font-size:.84rem;line-height:1.15}
 .panneau-etiquette span::before{content:"";position:absolute;left:0;top:.2em;width:.68rem;height:.68rem;border-radius:2px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
@@ -1528,6 +1522,9 @@ main section{scroll-margin-top:6rem}
 .port-num{font-weight:800;font-size:.76rem;color:#565b62}
 .port-nom{font-weight:800;font-size:.8rem;letter-spacing:-.01em;overflow-wrap:break-word;hyphens:manual}
 .port-etiquette small{font-weight:500;font-size:.76rem;color:#464b51}
+/* réalisation en cours : étiquette en pointillés, fiche débranchée, LED ambre */
+.port.en-cours .port-etiquette{outline:2px dashed #8a8f95;outline-offset:-2px}
+.port.en-cours>a:hover .port-etiquette,.port.en-cours>a:focus-visible .port-etiquette{outline:3px solid var(--c);outline-offset:1px}
 .port.libre .port-etiquette{background:transparent;border:1px dashed rgba(255,255,255,.14)}
 .port.libre .port-num{color:rgba(255,255,255,.5)}
 /* prise RJ45 (keystone) : ouverture noire, 8 contacts dorés au fond, encoche du clip, LED de lien */
@@ -1539,10 +1536,11 @@ main section{scroll-margin-top:6rem}
 .prise::before{content:"";position:absolute;left:24%;right:24%;top:5px;height:6px;background:repeating-linear-gradient(90deg,#c9a24a 0 1.4px,transparent 1.4px calc(100% / 8));opacity:.75}
 .prise::after{content:"";position:absolute;left:36%;right:36%;bottom:3px;height:5px;border-radius:1px;background:#24282c}
 /* port branché : la fiche cache les contacts et l'encoche */
-.port>a .prise::before,.port>a .prise::after{display:none}
+.port:not(.en-cours)>a .prise::before,.port:not(.en-cours)>a .prise::after{display:none}
 .led{position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#33383d;transition:background .2s ease,box-shadow .2s ease}
 /* port câblé : LED de lien allumée au repos, fiche de la couleur du domaine, cordon jusqu'au passe-câbles */
 .port>a .led{background:#4fbf5a}
+.port.en-cours>a .led,.port.en-cours>a:hover .led,.port.en-cours>a:focus-visible .led{background:#d9a400;box-shadow:none}
 .prise-fiche{position:absolute;left:50%;top:6px;bottom:-8px;width:2.7rem;max-width:72%;transform:translateX(-50%);border-radius:3px 3px 2px 2px;background:var(--c);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.25);transition:transform .25s cubic-bezier(.16,1,.3,1)}
 .prise-fiche::before{content:"";position:absolute;left:30%;right:30%;top:3px;height:4px;border-radius:1px;background:rgba(0,0,0,.25)}
 .prise-fiche::after{content:"";position:absolute;left:50%;top:100%;width:8px;height:22px;margin-left:-4px;border-radius:0 0 3px 3px;background:var(--c)}
@@ -1616,7 +1614,7 @@ footer.site .plan-site a:hover{background:none}
 /* ---------- Plan du site : titres de sections + menus déroulants ---------- */
 .plan-site li{position:relative}
 .plan-deroulant{display:flex;align-items:center;gap:.2rem}
-footer.site .plan-site .plan-fleche{display:inline-grid;place-items:center;width:20px;height:20px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer;transition:color .15s ease,background .15s ease,transform .2s ease}
+footer.site .plan-site .plan-fleche{display:inline-grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer;transition:color .15s ease,background .15s ease,transform .2s ease}
 .plan-fleche svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
 .plan-fleche:hover,.plan-fleche:focus-visible{color:var(--accent-text);background:var(--accent-soft)}
 .plan-menu{position:absolute;left:-.6rem;bottom:calc(100% + .55rem);z-index:20;min-width:240px;margin:0;padding:.45rem;list-style:none;display:grid;gap:.1rem!important;
@@ -1682,7 +1680,11 @@ section.baie .baie-titre{font-size:1rem}
   .hero-visual{order:-1;justify-self:center;max-width:340px}
 }
 @media (max-width:480px){
-  .hero-visual{max-width:280px}
+  /* les boutons passent avant le texte de présentation : visibles dès le premier écran */
+  .hero>div:first-child{display:flex;flex-direction:column;align-items:flex-start}
+  .hero .btns{order:1;margin:0 0 1.4rem}
+  .hero p:not(.role){order:2}
+  .hero-visual{max-width:240px}
   .hero h1{font-size:2.7rem}
   .scroll-bas{bottom:.6rem}
 }
@@ -1740,9 +1742,11 @@ header.site .subbar .wrap{
    ========================================================================== */
 .fond-circuit{
   position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;
-  -webkit-mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.5) 22%,rgba(0,0,0,.28) 50%,rgba(0,0,0,.5) 78%,#000 100%);
-  mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.5) 22%,rgba(0,0,0,.28) 50%,rgba(0,0,0,.5) 78%,#000 100%);
+  -webkit-mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.35) 16%,rgba(0,0,0,.14) 30%,rgba(0,0,0,.14) 70%,rgba(0,0,0,.35) 84%,#000 100%);
+  mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.35) 16%,rgba(0,0,0,.14) 30%,rgba(0,0,0,.14) 70%,rgba(0,0,0,.35) 84%,#000 100%);
 }
+
+@media (max-width:700px){.fond-circuit{-webkit-mask-image:none;mask-image:none;opacity:.35}} /* téléphone : le texte occupe toute la largeur */
 
 /* ==========================================================================
    Fenêtres de détail (missions de stage, articles de veille) : même langage que le site
@@ -1752,7 +1756,7 @@ dialog.fiche{--c:var(--l-stages);background:var(--card);border:1px solid var(--l
 dialog.fiche-veille{--c:var(--l-veille)}
 dialog.fiche::backdrop{background:rgba(7,10,17,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .fiche-icone{width:44px;height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--station);color:var(--ink)}
-.fiche-cat{padding:.15rem .6rem;border-radius:7px;line-height:1.45;background:var(--c);color:var(--l-ink-e5);font-weight:800;font-size:.74rem;letter-spacing:0}
+.fiche-cat{padding:.15rem .6rem;border-radius:7px;line-height:1.45;background:var(--c);color:#000;font-weight:800;font-size:.78rem;letter-spacing:0}
 .fiche-titre{font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
 .fiche-pratique{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px}
 .fiche-sous{color:var(--muted);font-weight:700;font-size:.74rem}
@@ -1858,7 +1862,7 @@ main section>h2,main .about>div>h2{gap:.75rem}
   transition:filter .25s ease;
 }
 /* le bus s'arrête à la dernière compétence */
-.comp:last-child::after{content:"";position:absolute;z-index:2;left:calc(-2.1rem - 2px);width:4px;top:calc(50% + 1px);bottom:-2rem;background:var(--card)}
+.comp:last-child::after{content:"";position:absolute;z-index:2;left:calc(-2.1rem - 2px);width:4px;top:calc(50% + 1px);bottom:0;background:var(--card)}
 .comp:hover{transform:translateX(6px);border-color:color-mix(in srgb,var(--ink) 40%,transparent);box-shadow:0 10px 22px -16px rgba(0,0,0,.5)}
 .comp:hover::before{filter:none}
 .comp-nom{font-weight:700;font-size:1rem;line-height:1.4;color:var(--ink);text-align:left}
@@ -2011,7 +2015,14 @@ dialog.fiche.fiche-detail{width:min(900px,calc(100% - 2rem))}
   .subbar .onglets-groupe[data-titre="Stages du lycée"]{flex-basis:100%}
 }
 @media (max-width:700px){
-  /* téléphone : deux lignes, BTS à droite du retour, les cinq stages du lycée répartis dessous */
+  /* projets : retour et E6 sur une ligne, E5 dessous (défile au doigt si l'écran est trop étroit) */
+  header.site .subbar .wrap:has([data-titre="Épreuve E5"]){padding:.3rem .6rem;gap:.25rem .4rem}
+  .subbar .onglets:has([data-titre="Épreuve E5"]){display:contents}
+  .subbar .onglets-groupe[data-titre^="Épreuve"]{flex-wrap:nowrap;gap:.1rem;min-width:0}
+  .subbar .onglets-groupe[data-titre^="Épreuve"] a{padding:.35rem .4rem;font-size:.8rem;white-space:nowrap}
+  .subbar .onglets-groupe[data-titre="Épreuve E6"]{margin-left:auto}
+  .subbar .onglets-groupe[data-titre="Épreuve E5"]{order:1;flex-basis:100%;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);padding-top:.25rem}
+  /* stages : deux lignes, BTS à droite du retour, les cinq stages du lycée répartis dessous */
   header.site .subbar .wrap:has([data-titre="Stages du lycée"]){padding:.3rem .6rem;gap:.25rem .4rem}
   .subbar .onglets-groupe[data-titre^="Stages"]{flex-wrap:nowrap;gap:.1rem}
   .subbar .onglets-groupe[data-titre^="Stages"] a{padding:.35rem .4rem;font-size:.8rem;white-space:nowrap}
@@ -2066,3 +2077,37 @@ table.plan-adressage td small{font-weight:400;color:var(--muted)}
 .comp-bloc{margin:1.6rem 0 .6rem;font-size:1.05rem;font-weight:700;color:var(--ink)}
 #competences h2+.comp-bloc{margin-top:.4rem}
 .comp-bloc-intro{margin:0 0 .8rem;color:var(--muted);font-size:.95rem}
+
+/* tableau ou console qui dépasse de l'écran : le bord droit s'estompe tant qu'il reste des colonnes à voir */
+.a-suivre{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 3.5rem),rgba(0,0,0,.15));mask-image:linear-gradient(90deg,#000 calc(100% - 3.5rem),rgba(0,0,0,.15))}
+
+/* E6 réalisation 2 : machines en service, puis machines prévues (repliées) */
+table.plan-adressage caption{padding:.7rem .9rem;text-align:left}
+.detail-prevu{margin-top:1rem}
+.detail-prevu summary{width:fit-content;cursor:pointer;font-weight:600;font-size:.95rem;color:var(--accent-text)}
+.detail-prevu summary:hover{text-decoration:underline;text-underline-offset:3px}
+.detail-prevu summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.detail-prevu .table-scroll{margin-top:.9rem}
+
+/* E5 : chaque ligne du tableau de synthèse mène à sa page */
+.synthese-liens{margin:2.6rem 0 0}
+.synthese-liens h3{font-size:1.2rem;margin:0 0 .5rem}
+.synthese-liens>p{margin:0 0 1.2rem;color:var(--muted)}
+.synthese-groupes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.5rem}
+.synthese-groupes h4{margin:0 0 .3rem;font-size:.95rem;font-weight:800;color:var(--ink)}
+.synthese-groupes ul+h4{margin-top:1.5rem}
+.synthese-groupes ul{list-style:none;margin:0;padding:0}
+.synthese-groupes li{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px solid var(--line);text-align:left;font-size:.92rem;line-height:1.4}
+.synthese-groupes li a{color:var(--ink);text-decoration-color:var(--line-strong);text-underline-offset:3px}
+.synthese-groupes li a:hover{color:var(--accent-text);text-decoration-color:currentColor}
+.ligne-comp{flex:none;font-size:.78rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:760px){.synthese-groupes{grid-template-columns:minmax(0,1fr)}.synthese-groupes div+div h4:first-child{margin-top:1.5rem}}
+
+/* sommaire en tête des longues pages, quand la marge gauche est trop étroite pour lui */
+@media (max-width:1499.98px){
+  .sommaire-page{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.3rem;margin:-1.6rem 0 3.5rem}
+  .sommaire-page p{margin:0;font-size:.82rem;font-weight:700;color:var(--muted)}
+  .sommaire-page ol{display:flex;flex-wrap:wrap;gap:.2rem 1.3rem;list-style:none;margin:0;padding:0}
+  .sommaire-page a{display:inline-block;white-space:normal;padding:.25rem 0;font-size:.9rem;font-weight:600;color:var(--ink2);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px}
+  .sommaire-page a:hover{color:var(--accent-text);text-decoration-color:currentColor}
+}

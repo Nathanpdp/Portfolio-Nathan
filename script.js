@@ -21,7 +21,7 @@ function idsProjets(doc) {
    un groupe sans titre donne une barre simple. La barre de la famille de la page affichée
    est ajoutée dans la sous-barre de l'en-tête. Pour une nouvelle page, il suffit de l'ajouter ici. */
 var ONGLETS = [
-  [['Épreuve E5', 'E5', [['projet-portfolio.html', 'Portfolio'], ['projet-audit.html', 'Étude critique'], ['projet-nathphone.html', 'NathPhone'], ['projet-acl.html', 'ACL IPv4'], ['projet-stadium.html', 'Réseau VLAN']]],
+  [['Épreuve E5', 'E5', [['projet-portfolio.html', 'Portfolio'], ['projet-audit.html', 'Étude critique'], ['projet-nathphone.html', 'PrestaShop'], ['projet-acl.html', 'ACL IPv4'], ['projet-stadium.html', 'Réseau VLAN']]],
    ['Épreuve E6', 'E6', [['projet-lumivia.html', 'Lumivia'], ['projet-infrastructure.html', 'StadiumCompany']]]],
   [['Stages de BTS', 'BTS', [['stage2.html', '2e année'], ['stage1.html', '1re année']]],
    ['Stages du lycée', 'Lycée', [['stage-terminale.html', 'Terminale'], ['stage-premiere-2.html', 'Première-2'], ['stage-premiere-1.html', 'Première-1'], ['stage-seconde-2.html', 'Seconde-2'], ['stage-seconde-1.html', 'Seconde-1']]]]
@@ -57,7 +57,82 @@ function ongletsPage() {
       });
     });
     wrap.appendChild(barre);
+    // téléphone : l'onglet de la page affichée est amené en vue si sa ligne défile
+    var actif = barre.querySelector('[aria-current]');
+    requestAnimationFrame(function () { actif.parentElement.scrollLeft = actif.offsetLeft - actif.parentElement.offsetLeft - 40; });
     return true;
+  });
+}
+
+/* ---------- Fenêtres de détail : ossature commune ----------
+   Preuve ou mission, article de veille, détail d'une mission : même croix, mêmes flèches, même compteur.
+   o.classe, o.id (titre), o.icone et o.corps (HTML), o.quoi (« Mission »…), o.lien (libellé du bouton du pied),
+   o.aller(sens) : appelée par les flèches, à l'écran comme au clavier. */
+function creerFiche(o) {
+  var racine = document.documentElement;
+  var d = document.createElement('dialog');
+  d.className = 'fiche ' + o.classe;
+  d.setAttribute('aria-labelledby', o.id);
+  d.innerHTML =
+    '<button class="fiche-fermer" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+    '<div class="fiche-tete">' + (o.icone || '') + '<div><span class="fiche-cat"></span><h2 id="' + o.id + '" class="fiche-titre"></h2></div></div>' +
+    o.corps +
+    '<div class="fiche-pied"><div class="fiche-nav"><button type="button" data-sens="-1" aria-label="' + o.quoi + ' précédent' + (o.feminin ? 'e' : '') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>' +
+    '<span class="fiche-compte"></span><button type="button" data-sens="1" aria-label="' + o.quoi + ' suivant' + (o.feminin ? 'e' : '') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>' +
+    (o.lien ? '<a class="fiche-lien" href="#">' + o.lien + ' <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' : '') + '</div>';
+  document.body.appendChild(d);
+  var nav = d.querySelector('.fiche-nav');
+  d.addEventListener('click', function (e) {
+    if (e.target === d || e.target.closest('.fiche-fermer')) { d.close(); return; }
+    var b = e.target.closest('.fiche-nav button');
+    if (b) o.aller(Number(b.dataset.sens));
+  });
+  d.addEventListener('keydown', function (e) {
+    // les flèches servent à la visionneuse quand elle est ouverte par-dessus
+    if (nav.hidden || racine.classList.contains('visionneuse-ouverte')) return;
+    if (e.key === 'ArrowRight') o.aller(1);
+    if (e.key === 'ArrowLeft') o.aller(-1);
+  });
+  d.addEventListener('close', function () { racine.classList.remove('fiche-ouverte'); });
+  return {
+    el: d,
+    corps: d.querySelector('.fiche-corps'),
+    lien: d.querySelector('.fiche-lien'),
+    compter: function (i, total) {
+      d.querySelector('.fiche-compte').textContent = (i + 1) + ' / ' + total;
+      nav.hidden = total < 2;
+    },
+    titrer: function (cat, titre) {
+      d.querySelector('.fiche-cat').textContent = cat;
+      d.querySelector('.fiche-titre').textContent = titre;
+      d.scrollTop = 0;
+    },
+    ouvrir: function () {
+      if (!d.open) d.showModal();
+      racine.classList.add('fiche-ouverte');
+      defilantsClavier(d);
+    }
+  };
+}
+
+/* ---------- Tableaux et consoles qui débordent (téléphone) ----------
+   Atteignables au clavier pour les faire défiler ; la classe « a-suivre » estompe le bord droit
+   tant qu'il reste des colonnes à voir. Un bloc caché (détail replié) ne reçoit rien. */
+function defilantsClavier(zone) {
+  [].forEach.call((zone || document).querySelectorAll('.table-scroll, pre.console'), function (z) {
+    var suite = function () { z.classList.toggle('a-suivre', z.scrollWidth - z.clientWidth - z.scrollLeft > 2); };
+    if (z.clientWidth && !z.closest('details:not([open])') && z.scrollWidth > z.clientWidth + 1) {
+      z.tabIndex = 0;
+      z.setAttribute('role', 'region');
+      if (!z.hasAttribute('aria-label')) {
+        var t = z.classList.contains('console') ? z.parentElement.querySelector('.console-titre') : z.closest('section') && z.closest('section').querySelector('h2');
+        z.setAttribute('aria-label', (t ? t.textContent.trim() + ' : ' : '') + 'contenu défilant');
+      }
+      if (!z.defilSuivi) { z.defilSuivi = true; z.addEventListener('scroll', suite, { passive: true }); }
+    } else {
+      z.removeAttribute('tabindex'); z.removeAttribute('role'); z.removeAttribute('aria-label');
+    }
+    suite();
   });
 }
 
@@ -221,32 +296,19 @@ function ongletsPage() {
     });
   }
 
-  /* ---- Tableaux et consoles qui débordent (téléphone) : atteignables au clavier pour les faire défiler ---- */
-  var defilants = document.querySelectorAll('.table-scroll, pre.console');
-  if (defilants.length) {
-    var majDefilants = function () {
-      [].forEach.call(defilants, function (z) {
-        if (z.scrollWidth > z.clientWidth + 1) {
-          z.tabIndex = 0;
-          z.setAttribute('role', 'region');
-          if (!z.hasAttribute('aria-label')) {
-            var t = z.classList.contains('console') ? z.parentElement.querySelector('.console-titre') : z.closest('section') && z.closest('section').querySelector('h2');
-            z.setAttribute('aria-label', (t ? t.textContent.trim() + ' : ' : '') + 'contenu défilant');
-          }
-        } else {
-          z.removeAttribute('tabindex'); z.removeAttribute('role'); z.removeAttribute('aria-label');
-        }
-      });
-    };
-    majDefilants();
-    window.addEventListener('resize', majDefilants);
-  }
+  /* ---- Tableaux et consoles qui débordent : voir defilantsClavier() en haut du fichier ---- */
+  defilantsClavier();
+  window.addEventListener('resize', function () { defilantsClavier(); });
+  // un détail déplié dans la page (« Voir les machines prévues ») : ses tableaux sont mesurés à l'ouverture
+  document.addEventListener('toggle', function (e) { if (e.target.open) defilantsClavier(e.target); }, true);
 
-  /* ---- Sommaire de la page, dans la marge gauche (affiché seulement sur grand écran, voir style.css) ----
-     Une entrée par section principale ; la section en cours de lecture est marquée en rouge. */
+  /* ---- Sommaire de la page ----
+     Une entrée par section principale ; la section en cours de lecture est marquée. Dans la marge gauche
+     sur grand écran ; sinon en tête de page, pour les longues pages sans barre d'onglets (E5, stages, veille). */
+  var titreSection = function (s) { return s.querySelector(':scope > h2, :scope > div > h2'); };
   var sectionsPage = Array.prototype.filter.call(
     document.querySelectorAll('main section:not(section section)'),
-    function (s) { return s.querySelector(':scope > h2'); }
+    function (s) { return s.hasAttribute('data-sommaire') || titreSection(s); }
   );
   if (sectionsPage.length >= 2) {
     var sommaire = document.createElement('nav');
@@ -256,19 +318,23 @@ function ongletsPage() {
     titreSommaire.textContent = 'Sur cette page';
     var listeSommaire = document.createElement('ol');
     var liensSommaire = sectionsPage.map(function (s, i) {
-      var h2 = s.querySelector(':scope > h2');
+      var nom = s.getAttribute('data-sommaire') || titreSection(s).textContent;
       if (!s.id) s.id = 'section-' + (i + 1);
       var li = document.createElement('li');
       var a = document.createElement('a');
       a.href = '#' + s.id;
-      a.textContent = h2.textContent.replace(/\s+/g, ' ').trim();
+      a.textContent = nom.replace(/[ \t\n]+/g, ' ').trim();
       li.appendChild(a);
       listeSommaire.appendChild(li);
       return a;
     });
     sommaire.appendChild(titreSommaire);
     sommaire.appendChild(listeSommaire);
-    document.body.appendChild(sommaire);
+    var titrePage = document.querySelector('main .page-title');
+    if (titrePage && sectionsPage.length >= 4 && !document.querySelector('.stage-nav')) {
+      sommaire.classList.add('sommaire-page');
+      titrePage.insertAdjacentElement('afterend', sommaire);
+    } else document.body.appendChild(sommaire);
     var majSommaire = function () {
       var seuil = window.innerHeight * 0.35, courant = 0;
       sectionsPage.forEach(function (s, i) { if (s.getBoundingClientRect().top <= seuil) courant = i; });
@@ -348,20 +414,22 @@ function ongletsPage() {
         });
       }
     };
-    var dessiner = function () {
+    // pas : durée écoulée, comptée en images de 1/60 s, pour que la vitesse ne dépende pas de l'écran
+    var dessiner = function (pas) {
+      pas = pas || 1;
       ctx.clearRect(0, 0, w, h);
       var cx = w / 2, cy = h / 2, max = Math.min(w, h) * 0.5, lien = Math.min(w, h) * 0.2;
       for (var i = 0; i < noeuds.length; i++) {
         var a = noeuds[i];
         if (!reduit) {
-          a.x += a.vx; a.y += a.vy;
+          a.x += a.vx * pas; a.y += a.vy * pas;
           // reste dans un anneau autour de la photo
           var dx = a.x - cx, dy = a.y - cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
-          if (d > max * 0.98 || d < max * 0.42) { a.vx -= dx / d * 0.04 * (d > max * 0.98 ? 1 : -1); a.vy -= dy / d * 0.04 * (d > max * 0.98 ? 1 : -1); }
+          if (d > max * 0.98 || d < max * 0.42) { var rappel = 0.04 * pas * (d > max * 0.98 ? 1 : -1); a.vx -= dx / d * rappel; a.vy -= dy / d * rappel; }
           // légère répulsion de la souris
           var mx = a.x - souris.x, my = a.y - souris.y, md = Math.sqrt(mx * mx + my * my);
-          if (md < 70) { a.x += mx / md * 1.2; a.y += my / md * 1.2; }
-          a.vx *= 0.995; a.vy *= 0.995;
+          if (md < 70) { a.x += mx / md * 1.2 * pas; a.y += my / md * 1.2 * pas; }
+          a.vx *= 1 - 0.005 * pas; a.vy *= 1 - 0.005 * pas;
           if (Math.abs(a.vx) < 0.05) a.vx += (Math.random() - 0.5) * 0.08;
           if (Math.abs(a.vy) < 0.05) a.vy += (Math.random() - 0.5) * 0.08;
         }
@@ -382,7 +450,15 @@ function ongletsPage() {
     };
     // boucle d'animation, mise en pause quand la photo sort de l'écran (économie de batterie)
     var horsEcran = false, tourne = false;
-    var image = function () { tourne = false; dessiner(); lancer(); };
+    var avant = 0;
+    var image = function (t) {
+      tourne = false;
+      // 30 images par seconde, comme le fond animé
+      if (avant && t - avant < 30) { lancer(); return; }
+      dessiner(avant ? Math.min(4, (t - avant) / 16.7) : 1);
+      avant = t;
+      lancer();
+    };
     var lancer = function () {
       if (!reduit && !horsEcran && !tourne) { tourne = true; requestAnimationFrame(image); }
     };
@@ -412,22 +488,36 @@ function ongletsPage() {
       menu.classList.toggle('open', ouvert);
       bouton.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
     };
-    menu.addEventListener('mouseenter', function () { bouton.setAttribute('aria-expanded', 'true'); });
+    var choix = menu.querySelectorAll('.btn-menu-list a');
+    // le bouton ne mène nulle part lui-même : il propose E5 ou E6 (sans JavaScript, il ouvre la page E5)
+    bouton.setAttribute('role', 'button');
+    // « ferme » : après Échap, la liste reste cachée même si le focus ou la souris est encore sur le bouton
+    var rouvrir = function () { menu.classList.remove('ferme'); bouton.setAttribute('aria-expanded', 'true'); };
+    menu.addEventListener('mouseenter', rouvrir);
     menu.addEventListener('mouseleave', function () { maj(false); });
     // Au clavier, la liste s'affiche dès que le focus entre dans le menu (CSS :focus-within) :
     // l'état annoncé aux lecteurs d'écran suit.
-    menu.addEventListener('focusin', function () { bouton.setAttribute('aria-expanded', 'true'); });
-    menu.addEventListener('focusout', function (e) { if (!menu.contains(e.relatedTarget)) maj(false); });
-    // Sur écran tactile (pas de survol), le premier appui ouvre le menu au lieu de suivre le lien
+    menu.addEventListener('focusin', function (e) { if (!menu.contains(e.relatedTarget)) rouvrir(); });
+    menu.addEventListener('focusout', function (e) { if (!menu.contains(e.relatedTarget)) { maj(false); menu.classList.remove('ferme'); } });
     bouton.addEventListener('click', function (e) {
-      if (!window.matchMedia('(hover: hover)').matches && !menu.classList.contains('open')) {
-        e.preventDefault();
-        maj(true);
-      }
+      e.preventDefault();
+      var clavier = e.detail === 0, survol = window.matchMedia('(hover: hover)').matches;
+      // souris : la liste reste affichée ; doigt : un second appui la referme
+      var ouvert = clavier || survol || !menu.classList.contains('open');
+      maj(ouvert);
+      menu.classList.toggle('ferme', !ouvert);
+      if (clavier) choix[0].focus();
     });
     document.addEventListener('click', function (e) { if (!menu.contains(e.target)) maj(false); });
     menu.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { maj(false); bouton.blur(); }
+      if (e.key === 'Escape') { bouton.focus(); maj(false); menu.classList.add('ferme'); }
+      else if (e.key === ' ' && e.target === bouton) { e.preventDefault(); bouton.click(); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        rouvrir();
+        var i = [].indexOf.call(choix, document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1);
+        choix[(i + choix.length) % choix.length].focus();
+      }
     });
   });
 
@@ -450,9 +540,15 @@ function ongletsPage() {
     });
   }
 
-  // impression : tous les détails de missions sont dépliés
+  // impression : tous les détails sont dépliés, puis refermés
+  var deplies = [];
   window.addEventListener('beforeprint', function () {
-    [].forEach.call(document.querySelectorAll('.detail-mission'), function (d) { d.open = true; });
+    deplies = [].filter.call(document.querySelectorAll('.detail-mission, .detail-prevu'), function (d) { return !d.open; });
+    deplies.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener('afterprint', function () {
+    deplies.forEach(function (d) { d.open = false; });
+    deplies = [];
   });
 
   /* ---- Haut des pages de stage et de projet : copie des onglets de la sous-barre ----
@@ -469,8 +565,14 @@ function ongletsPage() {
   var subbar = document.querySelector('header.site .subbar');
   if (subbar) {
     var enTete = subbar.closest('header.site');
+    var etroit = window.matchMedia('(max-width: 700px)'), dernierY = window.scrollY;
     var majSubbar = function () {
-      enTete.classList.toggle('subbar-visible', window.scrollY > 160);
+      var y = window.scrollY;
+      if (y <= 160 || !etroit.matches) enTete.classList.toggle('subbar-visible', y > 160);
+      // téléphone : elle s'efface quand on descend (elle prendrait un quart de l'écran) et revient dès qu'on remonte
+      else if (Math.abs(y - dernierY) > 6) enTete.classList.toggle('subbar-visible', y < dernierY);
+      else return;
+      dernierY = y;
     };
     window.addEventListener('scroll', majSubbar, { passive: true });
     majSubbar();
@@ -520,7 +622,9 @@ function ongletsPage() {
       '</div>' +
     '</div>' +
     '<div class="visionneuse-zone"><img alt="" draggable="false"></div>' +
-    '<p class="visionneuse-aide">Molette, pincement ou touches + et − pour zoomer · glisser ou flèches pour se déplacer · double-clic pour agrandir</p>';
+    '<p class="visionneuse-aide">' + (window.matchMedia('(hover: hover)').matches
+      ? 'Molette ou touches + et − pour zoomer · glisser ou flèches pour se déplacer · double-clic pour agrandir'
+      : 'Écarter deux doigts pour zoomer · glisser pour se déplacer · toucher deux fois pour agrandir') + '</p>';
   document.body.appendChild(v);
   // couche supérieure (popover) : la visionneuse passe aussi au-dessus d'une fenêtre ouverte (fiche, détail)
   var enPopover = 'popover' in HTMLElement.prototype;
@@ -531,6 +635,8 @@ function ongletsPage() {
   var niveau = v.querySelector('.visionneuse-niveau');
   var titre = v.querySelector('.visionneuse-titre');
   var s = 1, tx = 0, ty = 0, sMin = 1, sMax = 2, retour = null;
+  // l'ouverture ajoute une étape à l'historique : le bouton Précédent ferme l'image au lieu de quitter la page
+  var etape = false;
 
   function appliquer(anime) {
     var W = zone.clientWidth, H = zone.clientHeight;
@@ -560,6 +666,8 @@ function ongletsPage() {
   function ouvrir(src, t, depuis) {
     retour = depuis;
     titre.textContent = t || '';
+    var vignette = depuis.querySelector('img');
+    img.alt = (vignette && vignette.alt) || t || '';
     v.setAttribute('aria-label', t || 'Image agrandie');
     // dans une fenêtre modale ouverte, la visionneuse doit en faire partie pour rester utilisable
     var hote = null;
@@ -572,8 +680,16 @@ function ongletsPage() {
     var pret = function () { ajuster(false); };
     if (img.getAttribute('src') !== src) { img.onload = pret; img.src = src; } else if (img.complete) { pret(); }
     v.querySelector('.visionneuse-fermer').focus();
+    if (!etape) { history.pushState({ visionneuse: true }, ''); etape = true; }
   }
+  window.addEventListener('popstate', function () {
+    if (etape) { etape = false; masquer(); }
+  });
   function fermer() {
+    if (etape) { etape = false; history.back(); }
+    masquer();
+  }
+  function masquer() {
     v.classList.remove('ouverte');
     document.documentElement.classList.remove('visionneuse-ouverte');
     setTimeout(function () {
@@ -748,6 +864,8 @@ function ongletsPage() {
     if (info && info.vers !== location.pathname) effacer(CLE);
     return;
   }
+  // longueur de l'historique à l'arrivée : elle augmente dès qu'on suit une ancre ou qu'on ouvre une image
+  if (!info.etapes) { info.etapes = history.length; ecrire(CLE, JSON.stringify(info)); }
 
   var b = document.createElement('a');
   b.className = 'retour-flottant';
@@ -764,8 +882,9 @@ function ongletsPage() {
     effacer(CLE);
     var ref = '';
     try { ref = document.referrer ? new URL(document.referrer).pathname : ''; } catch (err) {}
-    // Si on vient bien de cette page, le retour arrière du navigateur restaure tout (position comprise)
-    if (ref && ref === info.depuis.split('?')[0] && history.length > 1) { history.back(); return; }
+    // Si on vient bien de cette page et qu'aucune étape ne s'est ajoutée depuis, le retour arrière du navigateur
+    // restaure tout (position comprise). Au-delà de 50 étapes, la longueur n'augmente plus : on ne s'y fie pas.
+    if (ref && ref === info.depuis.split('?')[0] && history.length === info.etapes && history.length < 50) { history.back(); return; }
     ecrire(CLE_Y, String(info.y || 0));
     location.href = info.depuis;
   });
@@ -793,7 +912,7 @@ function ongletsPage() {
         ['Audit d’infrastructure (Lumivia)', 'projet-lumivia.html#etat-des-lieux'],
         ['Environnement virtualisé (Lumivia)', 'projet-lumivia.html#mise-en-oeuvre'],
         ['Étude critique de SNCF Connect', 'projet-audit.html'],
-        ['Boutique PrestaShop NathPhone', 'projet-nathphone.html']
+        ['Boutique PrestaShop', 'projet-nathphone.html']
       ]],
       ['Deuxième année', 'e5.html#deuxieme-annee', [
         ['Filtrage par ACL IPv4', 'projet-acl.html'],
@@ -833,10 +952,10 @@ function ongletsPage() {
       ]],
       ['Stages du lycée', 'entreprise.html#stages-lycee', [
         ['Terminale', 'stage-terminale.html'],
-        ['Première (2e stage)', 'stage-premiere-2.html'],
-        ['Première (1er stage)', 'stage-premiere-1.html'],
-        ['Seconde (2e stage)', 'stage-seconde-2.html'],
-        ['Seconde (1er stage)', 'stage-seconde-1.html']
+        ['Première-2', 'stage-premiere-2.html'],
+        ['Première-1', 'stage-premiere-1.html'],
+        ['Seconde-2', 'stage-seconde-2.html'],
+        ['Seconde-1', 'stage-seconde-1.html']
       ]]
     ]],
     ['Veille technologique', 'veille.html', [
@@ -965,23 +1084,17 @@ function ongletsPage() {
     projet: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     veille: '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'
   };
-  var d = document.createElement('dialog');
-  d.className = 'fiche fiche-mission';
-  d.setAttribute('aria-labelledby', 'fiche-titre');
-  d.innerHTML =
-    '<button class="fiche-fermer" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
-    '<div class="fiche-tete"><span class="fiche-icone" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>' +
-    '<div><span class="fiche-cat"></span><h2 id="fiche-titre" class="fiche-titre"></h2></div></div>' +
-    '<div class="fiche-corps"></div>' +
-    '<div class="fiche-pied"><div class="fiche-nav"><button type="button" data-sens="-1" aria-label="Mission précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>' +
-    '<span class="fiche-compte"></span><button type="button" data-sens="1" aria-label="Mission suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>' +
-    '<a class="fiche-lien" href="#">Voir la mission en détail <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>';
-  document.body.appendChild(d);
-  var corps = d.querySelector('.fiche-corps');
+  var fiche = creerFiche({
+    classe: 'fiche-mission', id: 'fiche-titre', quoi: 'Mission', feminin: true, lien: 'Voir la mission en détail',
+    icone: '<span class="fiche-icone" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true">' + icones.stages + '</svg></span>',
+    corps: '<div class="fiche-corps"></div>',
+    aller: function (sens) { naviguer(sens); }
+  });
+  var d = fiche.el, corps = fiche.corps;
   var liste = [], pos = 0;
 
   // Récupère le contenu de la fiche selon le type de preuve
-  var texte = function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
+  var texte = function (el) { return el ? el.textContent.replace(/[ \t\n]+/g, ' ').trim() : ''; };
   var resoudre = function (href, domaine) {
     var i = href.indexOf('#'), page = i < 0 ? href : href.slice(0, i), id = i < 0 ? '' : href.slice(i + 1);
     // mission de stage
@@ -992,8 +1105,7 @@ function ongletsPage() {
         var p = a.querySelector(':scope > p');
         return { type: 'stages', cat: categorie(doc), titre: texte(a.querySelector('h3')),
           resume: a.getAttribute('data-resume') || texte(p), tags: a.querySelector('ul.tags'),
-          lien: href, libelle: 'Voir la mission en détail',
-          note: 'Pour le détail de cette mission (étapes, outils, contexte), cliquez sur « Voir la mission en détail » : la page du stage s’ouvre directement dessus.' };
+          lien: href, libelle: 'Voir la mission en détail' };
       });
     }
     // certification (carte de la section Certifications de l'accueil)
@@ -1005,7 +1117,7 @@ function ongletsPage() {
         var pdf = c.querySelector('a.lien-rapport');
         return { type: 'veille', cat: texte(c.querySelector('.certif-org')), titre: texte(c.querySelector('h3')),
           resume: texte(c.querySelector('.certif-desc')), etiquettes: [texte(c.querySelector('.certif-date'))],
-          lien: pdf ? pdf.getAttribute('href') : 'index.html#certifications', libelle: 'Voir le certificat', note: '' };
+          lien: pdf ? pdf.getAttribute('href') : 'index.html#certifications', libelle: 'Voir le certificat' };
       });
     }
     // projet E5 ou E6 : on lit sa carte sur la page de l'épreuve
@@ -1020,8 +1132,7 @@ function ongletsPage() {
         return { type: 'projet', cat: 'Épreuve ' + domaine.toUpperCase() + (h2 ? ' · ' + texte(h2) : ''),
           titre: texte(a.querySelector('h3')), resume: a.getAttribute('data-resume') || texte(p),
           tags: a.querySelector('ul.tags'), lien: href, libelle: 'Voir le projet en détail',
-          image: apercu ? apercu.getAttribute('src') : null, logo: !!(apercu && apercu.closest('.apercu-logo')),
-          note: 'Pour le détail de ce projet (étapes, outils, bilan), cliquez sur « Voir le projet en détail ».' };
+          image: apercu ? apercu.getAttribute('src') : null, logo: !!(apercu && apercu.closest('.apercu-logo')) };
       });
     }
     // autre page (veille) : titre et introduction de la page
@@ -1029,29 +1140,26 @@ function ongletsPage() {
       var h1 = doc.querySelector('main h1'), intro = doc.querySelector('.page-title p');
       var sec = doc.querySelector('main section'), h2 = sec && sec.querySelector('h2');
       return { type: 'veille', cat: texte(h1), titre: texte(h2) || texte(h1), resume: texte(intro),
-        tags: sec && sec.querySelector('ul.tags'), lien: href, libelle: 'Voir la veille en détail',
-        note: 'Pour le dispositif de veille, les articles et mon analyse, cliquez sur « Voir la veille en détail ».' };
+        tags: sec && sec.querySelector('ul.tags'), lien: href, libelle: 'Voir la veille en détail' };
     });
   };
 
   var dernier = 0;
   var afficher = function () {
     var el = liste[pos], href = el.href, domaine = el.domaine, jeton = ++dernier;
-    d.querySelector('.fiche-compte').textContent = (pos + 1) + ' / ' + liste.length;
-    d.querySelector('.fiche-nav').hidden = liste.length < 2;
+    fiche.compter(pos, liste.length);
     d.classList.add('fiche-charge');
     return resoudre(href, domaine).then(function (f) {
       // flèches pressées vite : seule la dernière mission demandée est affichée
       if (jeton !== dernier) return;
       d.setAttribute('data-d', domaine || (f.type === 'stages' ? 'stages' : ''));
       d.querySelector('.fiche-icone svg').innerHTML = icones[f.type];
-      var lienFiche = d.querySelector('.fiche-lien');
+      var lienFiche = fiche.lien;
       lienFiche.href = f.lien;
       lienFiche.firstChild.nodeValue = f.libelle + ' ';
       if (/\.pdf($|[?#])/i.test(f.lien)) { lienFiche.target = '_blank'; lienFiche.rel = 'noopener'; }
       else { lienFiche.removeAttribute('target'); lienFiche.removeAttribute('rel'); }
-      d.querySelector('.fiche-cat').textContent = f.cat;
-      d.querySelector('.fiche-titre').textContent = f.titre;
+      fiche.titrer(f.cat, f.titre);
       corps.innerHTML = '';
       if (f.image) {
         var vignette = document.createElement('img');
@@ -1069,7 +1177,6 @@ function ongletsPage() {
         else f.etiquettes.forEach(function (x) { var li = document.createElement('li'); li.textContent = x; t.appendChild(li); });
         corps.appendChild(t);
       }
-      if (f.note) { var note = document.createElement('p'); note.className = 'fiche-note'; note.textContent = f.note; corps.appendChild(note); }
       d.classList.remove('fiche-charge');
     }, function (err) {
       if (jeton === dernier) throw err; // une erreur sur une demande dépassée est ignorée
@@ -1093,10 +1200,7 @@ function ongletsPage() {
     if (lien.dataset.fiches) lien.dataset.fiches.split(/\s+/).forEach(function (h) { ajouter(h, ''); });
     else [].forEach.call(groupe.querySelectorAll(selecteur), function (a) { ajouter(a.getAttribute('href'), a.dataset.d || ''); });
     pos = Math.max(0, vus.indexOf(lien.getAttribute('href') + '|' + (lien.dataset.d || '')));
-    return afficher().then(function () {
-      if (!d.open) d.showModal();
-      document.documentElement.classList.add('fiche-ouverte');
-    });
+    return afficher().then(fiche.ouvrir);
   };
 
   document.addEventListener('click', function (e) {
@@ -1105,17 +1209,6 @@ function ongletsPage() {
     e.preventDefault();
     ouvrir(a).catch(function () { location.href = a.href; });
   });
-  d.addEventListener('click', function (e) {
-    if (e.target === d || e.target.closest('.fiche-fermer')) d.close();
-    var b = e.target.closest('.fiche-nav button');
-    if (b) naviguer(Number(b.dataset.sens));
-  });
-  d.addEventListener('keydown', function (e) {
-    if (liste.length < 2) return;
-    if (e.key === 'ArrowRight') naviguer(1);
-    if (e.key === 'ArrowLeft') naviguer(-1);
-  });
-  d.addEventListener('close', function () { document.documentElement.classList.remove('fiche-ouverte'); });
 })();
 
 /* ---------- Veille : fiches des articles ----------
@@ -1145,54 +1238,38 @@ function ongletsPage() {
   nav.insertBefore(bPause, nav.children[1]); // entre les deux flèches
 
   // fenêtre de lecture
-  var d = document.createElement('dialog');
-  d.className = 'fiche fiche-veille';
-  d.setAttribute('aria-labelledby', 'fa-titre');
-  d.innerHTML =
-    '<button class="fiche-fermer" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
-    '<div class="fiche-tete"><div><span class="fiche-cat"></span><h2 id="fa-titre" class="fiche-titre"></h2></div></div>' +
-    '<div class="fiche-pratique"><p class="fiche-sous">Ce que j’en retiens</p><p class="fiche-resume"></p></div>' +
-    '<p class="fiche-note"></p>' +
-    '<div class="fiche-pied"><div class="fiche-nav"><button type="button" data-sens="-1" aria-label="Article précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>' +
-    '<span class="fiche-compte"></span><button type="button" data-sens="1" aria-label="Article suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>' +
-    '<a class="fiche-lien" href="#">Lire l’article <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>';
-  document.body.appendChild(d);
+  var fiche = creerFiche({
+    classe: 'fiche-veille', id: 'fa-titre', quoi: 'Article', lien: 'Lire l’article',
+    corps: '<div class="fiche-pratique"><p class="fiche-sous">Ce que j’en retiens</p><p class="fiche-resume"></p></div><p class="fiche-note"></p>',
+    aller: function (sens) { afficher(courant + sens); }
+  });
+  var d = fiche.el;
   var courant = 0;
   var afficher = function (i) {
     courant = (i + fiches.length) % fiches.length;
     var f = fiches[courant], lien = f.querySelector('h3 a'), ref = f.querySelector('.ref-page');
-    d.querySelector('.fiche-cat').textContent = [].map.call(f.querySelectorAll('.fa-meta span'), function (s) { return s.textContent; }).join(' · ');
-    d.querySelector('.fiche-titre').textContent = lien.textContent;
+    fiche.titrer([].map.call(f.querySelectorAll('.fa-meta span'), function (s) { return s.textContent; }).join(' · '), lien.textContent);
     d.querySelector('.fiche-resume').textContent = f.querySelector(':scope > p:not(.fa-meta)').textContent;
     d.querySelector('.fiche-note').textContent = ref ? 'Pages citées : ' + ref.textContent : '';
     d.querySelector('.fiche-note').hidden = !ref;
-    d.querySelector('.fiche-lien').href = lien.href;
-    d.querySelector('.fiche-compte').textContent = (courant + 1) + ' / ' + fiches.length;
+    fiche.lien.href = lien.href;
+    fiche.compter(courant, fiches.length);
   };
   fiches.forEach(function (f, i) {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'fa-ouvrir';
     b.textContent = 'Lire la fiche';
+    b.setAttribute('aria-label', 'Lire la fiche : ' + f.querySelector('h3 a').textContent);
     f.appendChild(b);
     f.addEventListener('click', function (e) {
       if (e.target.closest('a')) return; // le titre garde son lien vers l'article
       afficher(i);
-      d.showModal();
-      document.documentElement.classList.add('fiche-ouverte');
+      fiche.ouvrir();
     });
   });
-  d.addEventListener('click', function (e) {
-    if (e.target === d || e.target.closest('.fiche-fermer')) d.close();
-    var b = e.target.closest('.fiche-nav button');
-    if (b) afficher(courant + Number(b.dataset.sens));
-  });
-  d.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') afficher(courant + 1);
-    if (e.key === 'ArrowLeft') afficher(courant - 1);
-  });
   // fiche refermée : le défilement reprend peu après
-  d.addEventListener('close', function () { document.documentElement.classList.remove('fiche-ouverte'); attendre(1500); });
+  d.addEventListener('close', function () { attendre(1500); });
 
   // commandes
   nav.addEventListener('click', function (e) {
@@ -1338,6 +1415,8 @@ function ongletsPage() {
   var avant = 0, enCours = false;
   var image = function (t) {
     enCours = false;
+    // 30 images par seconde suffisent à ces petits paquets, et divisent le travail par deux ou plus
+    if (avant && t - avant < 30) { lancer(); return; }
     var dt = Math.min(64, t - (avant || t)); avant = t;
     ctx.clearRect(0, 0, w, h);
     if (calque && calque.width && calque.height) ctx.drawImage(calque, 0, 0, w, h);
@@ -1421,18 +1500,12 @@ function ongletsPage() {
 (function () {
   var details = [].slice.call(document.querySelectorAll('.detail-mission'));
   if (!details.length || typeof HTMLDialogElement !== 'function') return;
-  var racine = document.documentElement;
-  var d = document.createElement('dialog');
-  d.className = 'fiche fiche-detail';
-  d.setAttribute('aria-labelledby', 'detail-titre');
-  d.innerHTML =
-    '<button class="fiche-fermer" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
-    '<div class="fiche-tete"><div><span class="fiche-cat"></span><h2 id="detail-titre" class="fiche-titre"></h2></div></div>' +
-    '<div class="detail-fenetre"></div>' +
-    '<div class="fiche-pied"><div class="fiche-nav"><button type="button" data-sens="-1" aria-label="Mission précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>' +
-    '<span class="fiche-compte"></span><button type="button" data-sens="1" aria-label="Mission suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>';
-  document.body.appendChild(d);
-  var corps = d.querySelector('.detail-fenetre');
+  var fiche = creerFiche({
+    classe: 'fiche-detail', id: 'detail-titre', quoi: 'Mission', feminin: true,
+    corps: '<div class="fiche-corps detail-fenetre"></div>',
+    aller: function (sens) { afficher(pos + sens); }
+  });
+  var d = fiche.el, corps = fiche.corps;
   var h1 = document.querySelector('main h1');
   var page = h1 ? h1.textContent.trim() : '';
   var pos = 0;
@@ -1440,47 +1513,40 @@ function ongletsPage() {
   var afficher = function (i) {
     pos = (i + details.length) % details.length;
     var carte = details[pos].closest('article');
-    d.querySelector('.fiche-cat').textContent = page;
-    d.querySelector('.fiche-titre').textContent = carte.querySelector('h3').textContent;
+    fiche.titrer(page, carte.querySelector('h3').textContent);
     corps.innerHTML = '';
     var resume = carte.querySelector(':scope > p');
     if (resume) { var p = document.createElement('p'); p.className = 'detail-resume'; p.textContent = resume.textContent; corps.appendChild(p); }
     var tags = carte.querySelector(':scope > ul.tags');
     if (tags) corps.appendChild(tags.cloneNode(true));
     corps.appendChild(details[pos].querySelector('.detail-corps').cloneNode(true));
-    d.querySelector('.fiche-compte').textContent = (pos + 1) + ' / ' + details.length;
-    d.querySelector('.fiche-nav').hidden = details.length < 2;
-    d.scrollTop = 0;
+    fiche.compter(pos, details.length);
+    if (d.open) defilantsClavier(d);
   };
   var ouvrir = function (i) {
     afficher(i);
-    if (!d.open) d.showModal();
-    racine.classList.add('fiche-ouverte');
+    fiche.ouvrir();
   };
 
   details.forEach(function (det, i) {
-    det.querySelector('summary').addEventListener('click', function (e) {
+    var bouton = det.querySelector('summary');
+    bouton.setAttribute('aria-haspopup', 'dialog');
+    bouton.addEventListener('click', function (e) {
       e.preventDefault(); // le détail ne se déplie plus dans la carte
       ouvrir(i);
     });
   });
-  d.addEventListener('click', function (e) {
-    if (e.target === d || e.target.closest('.fiche-fermer')) { d.close(); return; }
-    var b = e.target.closest('.fiche-nav button');
-    if (b) afficher(pos + Number(b.dataset.sens));
-  });
-  d.addEventListener('keydown', function (e) {
-    if (racine.classList.contains('visionneuse-ouverte') || details.length < 2) return;
-    if (e.key === 'ArrowRight') afficher(pos + 1);
-    if (e.key === 'ArrowLeft') afficher(pos - 1);
-  });
-  d.addEventListener('close', function () { racine.classList.remove('fiche-ouverte'); });
-
   // arrivée sur une mission depuis une autre page (« Voir la mission en détail ») : sa fenêtre s'ouvre
   var cible = location.hash && document.getElementById(location.hash.slice(1));
   var i = cible ? details.indexOf(cible.querySelector('.detail-mission')) : -1;
   if (i >= 0) {
     details[i].open = false;
-    window.addEventListener('load', function () { setTimeout(function () { ouvrir(i); }, 700); });
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        // à la fermeture, le focus revient sur le bouton de cette mission
+        details[i].querySelector('summary').focus({ preventScroll: true });
+        ouvrir(i);
+      }, 700);
+    });
   }
 })();

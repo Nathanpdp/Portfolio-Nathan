@@ -5,7 +5,7 @@ $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add("http://localhost:5173/")
 $listener.Start()
 Write-Host "Serving $root on http://localhost:5173/"
-$types = @{ ".html"="text/html; charset=utf-8"; ".css"="text/css; charset=utf-8"; ".js"="text/javascript"; ".png"="image/png"; ".jpg"="image/jpeg"; ".jpeg"="image/jpeg"; ".svg"="image/svg+xml"; ".pdf"="application/pdf"; ".xlsx"="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }
+$types = @{ ".html"="text/html; charset=utf-8"; ".css"="text/css; charset=utf-8"; ".js"="text/javascript"; ".png"="image/png"; ".jpg"="image/jpeg"; ".jpeg"="image/jpeg"; ".svg"="image/svg+xml"; ".webp"="image/webp"; ".woff2"="font/woff2"; ".ico"="image/x-icon"; ".xml"="application/xml"; ".json"="application/json"; ".pdf"="application/pdf"; ".xlsx"="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }
 while ($listener.IsListening) {
   $ctx = $listener.GetContext()
   $path = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath.TrimStart('/'))
