@@ -307,6 +307,7 @@ function ongletsPage() {
       });
     }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
     [].forEach.call(cibles, function (el) {
+      if (el.closest('.detail-mission')) return; // recopié dans la fenêtre de détail : jamais révélé au défilement
       // décalage léger entre les cartes d'une même grille
       var rang = [].indexOf.call(el.parentElement.children, el);
       if (rang > 0 && rang < 6 && !el.matches('main section')) el.style.transitionDelay = (rang * 70) + 'ms';
