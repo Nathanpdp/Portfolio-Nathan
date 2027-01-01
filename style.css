@@ -246,6 +246,12 @@ header.site .subbar .wrap{
 .subbar .onglets a{padding:.3rem .8rem;border-radius:4px}
 .subbar .onglets a[aria-current="page"]{background:var(--accent-soft);color:var(--accent-text);font-weight:600} /* même surlignement que la barre du haut de page */
 
+/* Pages avec sous-barre : un titre atteint par un lien s'arrête sous elle, selon sa hauteur (une à trois lignes) ;
+   marge comprise pour le bloc qui remonte de quelques pixels en apparaissant */
+html:has(.subbar){scroll-padding-top:3.6rem}
+@media (max-width:1040px){html:has(.subbar){scroll-padding-top:5.8rem}}
+@media (min-width:701px) and (max-width:920px),(max-width:360px){html:has(.subbar){scroll-padding-top:7.2rem}}
+
 /* ---------- Structure et titres de section ---------- */
 main{padding:2rem 0 6rem;flex:1}
 section{margin-bottom:6rem}
