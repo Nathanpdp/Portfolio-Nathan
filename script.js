@@ -561,18 +561,13 @@ function defilantsClavier(zone) {
     autres.appendChild(onglets.cloneNode(true));
   }
 
-  /* ---- Sous-barre des stages : visible seulement après un peu de défilement ---- */
+  /* ---- Sous-barre des stages : visible seulement après un peu de défilement ----
+     Elle reste ensuite affichée dans les deux sens, téléphone compris (choix de Nathan, 01/01/2027). */
   var subbar = document.querySelector('header.site .subbar');
   if (subbar) {
     var enTete = subbar.closest('header.site');
-    var etroit = window.matchMedia('(max-width: 700px)'), dernierY = window.scrollY;
     var majSubbar = function () {
-      var y = window.scrollY;
-      if (y <= 160 || !etroit.matches) enTete.classList.toggle('subbar-visible', y > 160);
-      // téléphone : elle s'efface quand on descend (elle prendrait un quart de l'écran) et revient dès qu'on remonte
-      else if (Math.abs(y - dernierY) > 6) enTete.classList.toggle('subbar-visible', y < dernierY);
-      else return;
-      dernierY = y;
+      enTete.classList.toggle('subbar-visible', window.scrollY > 160);
     };
     window.addEventListener('scroll', majSubbar, { passive: true });
     majSubbar();
