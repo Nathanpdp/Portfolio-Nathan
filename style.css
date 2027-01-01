@@ -2107,19 +2107,6 @@ table.plan-adressage caption{padding:.7rem .9rem;text-align:left}
 .detail-prevu summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .detail-prevu .table-scroll{margin-top:.9rem}
 
-/* E5 : chaque ligne du tableau de synthèse mène à sa page */
-.synthese-liens{margin:2.6rem 0 0}
-.synthese-liens>p{margin:0 0 1.2rem;color:var(--muted)}
-.synthese-groupes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.5rem}
-.synthese-groupes h3{margin:0 0 .3rem;font-size:.95rem;font-weight:800;color:var(--ink)}
-.synthese-groupes ul+h3{margin-top:1.5rem}
-.synthese-groupes ul{list-style:none;margin:0;padding:0}
-.synthese-groupes li{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px solid var(--line);text-align:left;font-size:.92rem;line-height:1.4}
-.synthese-groupes li a{color:var(--ink);text-decoration-color:var(--line-strong);text-underline-offset:3px}
-.synthese-groupes li a:hover{color:var(--accent-text);text-decoration-color:currentColor}
-.ligne-comp{flex:none;font-size:.78rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-@media (max-width:760px){.synthese-groupes{grid-template-columns:minmax(0,1fr)}.synthese-groupes div+div h3:first-child{margin-top:1.5rem}}
-
 /* sommaire en tête des longues pages, quand la marge gauche est trop étroite pour lui */
 @media (max-width:1499.98px){
   .sommaire-page{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.3rem;margin:-1.6rem 0 3.5rem}
